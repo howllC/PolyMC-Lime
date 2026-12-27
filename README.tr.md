@@ -6,6 +6,7 @@
   <a href="https://github.com/howllC/PolyMC-Lime/releases/latest/download/PolyMC-Lime-Windows-x64.zip"><img src="preview/download-tr.svg" width="290" alt="Windows x64 için indir"></a>
 </p>
 <p align="center">
+  <a href="https://polymc-lime.hamit-adl-ku-3101.chatgpt.site/">PolyMC Lime sitesi</a> ·
   <a href="https://github.com/howllC/PolyMC-Lime/releases/latest">Sürüm notları</a> ·
   <a href="https://github.com/howllC/PolyMC-Lime/releases/latest/download/PolyMC-Lime-Source.zip">Tam kaynak kodu</a> ·
   <a href="https://github.com/howllC/PolyMC-Lime/issues">Sorun bildir</a> ·
