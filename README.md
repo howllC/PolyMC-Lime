@@ -6,7 +6,7 @@
   <a href="https://github.com/howllC/PolyMC-Lime/releases/latest/download/PolyMC-Lime-Windows-x64.zip"><img src="preview/download.svg" width="290" alt="Download for Windows x64"></a>
 </p>
 <p align="center">
-  <a href="https://polymc-lime.hamit-adl-ku-3101.chatgpt.site/en/">PolyMC Lime website</a> ·
+  <a href="https://polylime.pages.dev/en/">PolyMC Lime website</a> ·
   <a href="https://github.com/howllC/PolyMC-Lime/releases/latest">Release notes</a> ·
   <a href="https://github.com/howllC/PolyMC-Lime/releases/latest/download/PolyMC-Lime-Source.zip">Full source</a> ·
   <a href="https://github.com/howllC/PolyMC-Lime/issues">Report an issue</a> ·
