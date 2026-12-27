@@ -1,0 +1,3551 @@
+diff --git a/launcher/Application.cpp b/launcher/Application.cpp
+index 4932a49708cdf5cda48128316437156674478cbb..6bcdb64abf36af255abc15e1f28464ec29878bc4 100644
+--- a/launcher/Application.cpp
++++ b/launcher/Application.cpp
+@@ -633,7 +633,9 @@ Application::Application(int& argc, char** argv)
+ 
+         // Theming
+         settings_obj->registerSetting(u"IconTheme"_s, u"pe_colored"_s);
+-        settings_obj->registerSetting(u"ApplicationTheme"_s, u"system"_s);
++        settings_obj->registerSetting(u"ApplicationTheme"_s, u"dark"_s);
++        settings_obj->registerSetting(u"LimeAutoCheck"_s, true);
++        settings_obj->registerSetting(u"LimeLastCheck"_s, QString());
+         settings_obj->registerSetting(u"UseSystemAccent"_s, false);
+         settings_obj->registerSetting(u"DynamicAccentTinting"_s, false);
+ 
+@@ -785,7 +787,7 @@ Application::Application(int& argc, char** argv)
+                                       u""_s);
+ 
+         // The cat
+-        settings_obj->registerSetting(u"TheCat"_s, false);
++        settings_obj->registerSetting(u"TheCat"_s, true);
+         settings_obj->registerSetting(u"ShowCatButton"_s, true);
+         settings_obj->registerSetting(u"CatStyle"_s, u"BackgroundCat"_s);
+         settings_obj->registerSetting(u"CatPosition"_s, u"top right"_s);
+diff --git a/launcher/resources/backgrounds/backgrounds.qrc b/launcher/resources/backgrounds/backgrounds.qrc
+index deb5846777ae66e0ea346c2815a83199c2c2fb6b..10f3ec21b6307b92663118397c37be7dd8f341ae 100644
+--- a/launcher/resources/backgrounds/backgrounds.qrc
++++ b/launcher/resources/backgrounds/backgrounds.qrc
+@@ -17,5 +17,14 @@
+         <file alias="manulCatmas">webp/manulxmas.webp</file>
+         <file alias="manulCattiversary">webp/manulversary.webp</file>
+         <file alias="manulCatmilk">webp/manulmilk.webp</file>
++        <file>lime-settings.qss</file>
++        <file>lime-shell.qss</file>
++        <file>lime-up.svg</file>
++        <file>lime-down.svg</file>
++        <file>lime-off.svg</file>
++        <file>lime-on.svg</file>
++        <file>lime-mixed.svg</file>
++        <file>lime-disabled.svg</file>
++        <file>lime-disabled-on.svg</file>
+     </qresource>
+ </RCC>
+diff --git a/launcher/resources/backgrounds/lime-disabled-on.svg b/launcher/resources/backgrounds/lime-disabled-on.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..303eedf4c97beaa006a169c8ea3f94ca28853883
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-disabled-on.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="34" height="20"><rect width="34" height="20" rx="10" fill="#485841"/><circle cx="24" cy="10" r="7" fill="#8aa87d"/></svg>
+\ No newline at end of file
+diff --git a/launcher/resources/backgrounds/lime-disabled.svg b/launcher/resources/backgrounds/lime-disabled.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..0da2ebd5025945b033ca03cc2f11df8b7ca8e68d
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-disabled.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="34" height="20"><rect width="34" height="20" rx="10" fill="#39393e"/><circle cx="10" cy="10" r="7" fill="#72727a"/></svg>
+\ No newline at end of file
+diff --git a/launcher/resources/backgrounds/lime-down.svg b/launcher/resources/backgrounds/lime-down.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..4ccc090fded8b432ceafda28ae6cd2039eb68c4f
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-down.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M4 6L8 10L12 6" stroke="#ccccd2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+\ No newline at end of file
+diff --git a/launcher/resources/backgrounds/lime-mixed.svg b/launcher/resources/backgrounds/lime-mixed.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b12d635d2d9cbde9668d126f8c9739dc06abdec
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-mixed.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="34" height="20"><rect width="34" height="20" rx="10" fill="#667455"/><circle cx="17" cy="10" r="7" fill="#ecffdd"/></svg>
+\ No newline at end of file
+diff --git a/launcher/resources/backgrounds/lime-off.svg b/launcher/resources/backgrounds/lime-off.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..30cd82517970dbe750b59531cbbd99e260783c34
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-off.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="34" height="20"><rect width="34" height="20" rx="10" fill="#52525d"/><circle cx="10" cy="10" r="7" fill="#dcdce2"/></svg>
+\ No newline at end of file
+diff --git a/launcher/resources/backgrounds/lime-on.svg b/launcher/resources/backgrounds/lime-on.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..a238862839dbdce59b033f75965e09194fa4261c
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-on.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="34" height="20"><rect width="34" height="20" rx="10" fill="#8ae952"/><circle cx="24" cy="10" r="7" fill="#182714"/></svg>
+\ No newline at end of file
+diff --git a/launcher/resources/backgrounds/lime-settings.qss b/launcher/resources/backgrounds/lime-settings.qss
+new file mode 100644
+index 0000000000000000000000000000000000000000..db83f1cc8508bd9a1e39dd84e544d1d59aa44a4b
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-settings.qss
+@@ -0,0 +1,66 @@
++QDialog#limeSettings { background:#222226; color:#eeeef2; border:1px solid #434348; }
++QWidget#settingsRail { background:#1b1b1f; border-right:1px solid #333337; }
++QLabel {color:#d4d4da; font-size:13px; background:transparent;}
++QLabel#settingsTitle {color:#f6f6fa; font-size:21px; font-weight:650;}
++QLabel#settingsHeading {color:#fafafe; font-size:23px; font-weight:650;}
++QListView#settingsList {border:0; padding:0; background:#1b1b1f; outline:0;}
++QScrollArea#settingsScroll, QWidget#settingsCanvas, QScrollArea#settingsScroll > QWidget > QWidget {background:#222226; border:none;}
++QTabWidget::pane {border:0; background:transparent; margin:0;}
++QTabWidget::tab-bar {left:0px;}
++QTabBar {background:transparent; border:none;}
++QTabBar::tab {color:#aaaab4; background:transparent; border:none; border-bottom:2px solid #39393f; padding:9px 17px; font-size:14px; font-weight:550;}
++QTabBar::tab:hover {color:white; border-bottom-color:#76767c;}
++QTabBar::tab:selected {color:#97ef62; border-bottom:2px solid #87e84e;}
++QGroupBox {background-color:#2b2b30; border:1px solid #39393f; border-radius:14px; margin-top:0px; padding:33px 9px 8px 9px; font-size:15px; font-weight:600; color:#f1f1f4;}
++QGroupBox::title {subcontrol-origin:margin; subcontrol-position:top left; left:17px; top:13px; color:#f1f1f4; background:transparent;}
++QGroupBox:disabled {color:#85858b;}
++QLineEdit,QSpinBox,QDoubleSpinBox,QComboBox,QTextEdit,QPlainTextEdit,QTreeView,QTableView,QListWidget {
++  border:1px solid #424249; background:#202024; color:#f2f2f5; border-radius:8px; font-size:13px;
++  selection-background-color:#456331;selection-color:white;
++}
++QLineEdit,QSpinBox,QDoubleSpinBox,QComboBox {min-height:32px; padding:0 9px;}
++QComboBox {padding-right:28px;}
++QComboBox::drop-down {border:none; width:30px;}
++QComboBox::down-arrow {image:url(:/backgrounds/lime-down.svg);width:15px;height:15px;}
++QComboBox QAbstractItemView {color:#eeeeef;background:#27272c;selection-background-color:#3b5330;selection-color:#b5fa90;outline:0;}
++QLineEdit:focus,QSpinBox:focus,QComboBox:focus,QPlainTextEdit:focus,QTextEdit:focus {border-color:#87d958;}
++QLineEdit:disabled,QComboBox:disabled,QSpinBox:disabled,QLabel:disabled,QCheckBox:disabled {color:#898990;}
++QCheckBox,QRadioButton {color:#dadade; font-size:13px; min-height:23px; spacing:9px; background:transparent;}
++QCheckBox::indicator {width:34px; height:20px; image:url(:/backgrounds/lime-off.svg);}
++QCheckBox::indicator:checked {image:url(:/backgrounds/lime-on.svg);}
++QCheckBox::indicator:indeterminate {image:url(:/backgrounds/lime-mixed.svg);}
++QCheckBox::indicator:disabled {image:url(:/backgrounds/lime-disabled.svg);}
++QCheckBox::indicator:checked:disabled {image:url(:/backgrounds/lime-disabled-on.svg);}
++QCheckBox:focus, QRadioButton:focus {color:#9ce96d;}
++QPushButton,QToolButton {background:#37373e; border:1px solid #484850; border-radius:9px; color:#ededf2; font-size:13px; font-weight:500;}
++QPushButton {min-height:32px; padding:0 13px;}
++QToolButton {padding:3px;}
++QPushButton:hover,QToolButton:hover {background:#46464d; border-color:#60606a;}
++QPushButton:pressed,QToolButton:pressed {background:#24242a;}
++QPushButton:focus,QToolButton:focus {border-color:#8ede57;}
++QPushButton:disabled,QToolButton:disabled {background:#2a2a2e; color:#7d7d84; border-color:#35353b;}
++QPushButton#settingsDone {background:#88eb50;color:#182410; border:none; font-size:14px; font-weight:600; border-radius:11px; min-width:78px; min-height:38px;}
++QPushButton#settingsDone:hover {background:#a2f875;}
++QPushButton#settingsDone:pressed {background:#6fca3f;}
++QPushButton#settingsHelp {background:transparent; color:#bcbcc6;border:none; min-height:38px;}
++QPushButton#settingsHelp:hover {background:#303036;color:white;}
++QScrollBar:vertical {background:transparent;border:none; width:10px; margin:0px;}
++QScrollBar::handle:vertical {background:#51515c; border-radius:3px; min-height:30px; margin:2px;}
++QScrollBar::handle:vertical:hover {background:#74747e;}
++QScrollBar::sub-line:vertical,QScrollBar::add-line:vertical {height:0;}
++QScrollBar::sub-page:vertical,QScrollBar::add-page:vertical {background:transparent;}
++
++QRadioButton::indicator {width:12px; height:12px; border:2px solid #777781; background:#202024; border-radius:8px;}
++QRadioButton::indicator:checked {border:4px solid #88e951; background:#26301e; width:8px; height:8px;}
++QSpinBox,QDoubleSpinBox {padding-right:24px;}
++QSpinBox::up-button,QDoubleSpinBox::up-button,QSpinBox::down-button,QDoubleSpinBox::down-button {width:24px; height:16px; border:none; background:transparent;}
++QSpinBox::up-arrow,QDoubleSpinBox::up-arrow {image:url(:/backgrounds/lime-up.svg); width:13px; height:13px;}
++QSpinBox::down-arrow,QDoubleSpinBox::down-arrow {image:url(:/backgrounds/lime-down.svg); width:13px; height:13px;}
++QPushButton#javaBrowseBtn {padding:0px 4px;}
++QHeaderView::section {background:#303036; color:#ddddE6; border:none; padding:7px 5px; font-weight:550;}
++QMainWindow#AccountListPage,QToolBar {background:#222226; border:none;spacing:5px;}
++QToolBar QToolButton {padding:6px 8px;}
++QScrollBar:horizontal {background:transparent;border:none; height:10px; margin:0;}
++QScrollBar::handle:horizontal {background:#51515c; border-radius:3px; min-width:30px; margin:2px;}
++QScrollBar::sub-line:horizontal,QScrollBar::add-line:horizontal {width:0;}
++QScrollBar::sub-page:horizontal,QScrollBar::add-page:horizontal {background:transparent;}
+diff --git a/launcher/resources/backgrounds/lime-shell.qss b/launcher/resources/backgrounds/lime-shell.qss
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8a1514061f628fe9fe4574ecead3b5caa48806c
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-shell.qss
+@@ -0,0 +1,62 @@
++QDialog, QMainWindow, QWizard, QWizardPage {background:#222226;color:#e9e9f0;}
++QDialog#NewInstanceDialog,QDialog#ModDownloadDialog,QMainWindow#limeEditor,QDialog[limeSheet="true"] {border:1px solid #44444d;}
++QDialog#OfflineLoginDialog {background:transparent;border:none;}
++QMenuBar {background:#201f21;padding:3px;color:#e4e4e9;}
++QMenuBar::item {padding:5px 10px;border-radius:7px;}
++QMenu,QMenu#profilesPopup {background:#29292f;color:#e4e4eb;font-size:13px;border:1px solid #494950;border-radius:12px;padding:6px;}
++QMenu::item {padding:8px 24px 8px 30px;margin:1px;border-radius:7px;}
++QMenu::item:selected,QMenuBar::item:selected {background:#3b5032;color:#a0f272;}
++QMenu::item:disabled {color:#909099;}
++QMenu::separator {height:1px;background:#41414a;margin:5px 8px;}
++QMenu::icon {padding-left:7px;}
++QToolTip {background:#303037;color:#eeeeef;border:1px solid #4c4c57;border-radius:6px;padding:5px;}
++QMessageBox QLabel, QInputDialog QLabel {font-size:14px;padding:6px;}
++QDialogButtonBox {spacing:8px;}
++QDialogButtonBox QPushButton:default,QPushButton#launchButton {background:#89ea54;color:#14240d;border:1px solid #8eec5a;font-weight:600;}
++QDialogButtonBox QPushButton:default:hover,QPushButton#launchButton:hover {background:#a2fa76;}
++QDialogButtonBox QPushButton:default:disabled,QPushButton#launchButton:disabled,QPushButton#settingsDone:disabled {background:#393c3a;color:#888e89;border:1px solid #424542;}
++QPushButton#killButton {color:#ff8087;background:#472d33;border-color:#6f3944;}
++QPushButton:checked,QToolButton:checked {background:#354731;color:#9bef6c;border-color:#577e45;}
++QLineEdit[readOnly="true"] {color:#b5b5c0;}
++QWidget QComboBox QLineEdit,QAbstractSpinBox QLineEdit {background:transparent;border:none;padding:0;min-height:0;}
++QToolBar::separator {margin:5px 3px;height:1px;width:1px;background:#404046;}
++WideBar {padding:0 0 0 8px;spacing:5px;background:#222226;border:none;}
++WideBar QToolButton {padding:6px 9px;border:1px solid #45454c;font-weight:500;}
++QProgressBar {background:#18181c;border:1px solid #43434a;border-radius:7px;text-align:center;color:#ebebf0;min-height:14px;}
++QProgressBar::chunk {background:#588a3a;border-radius:6px;}
++QSplitter::handle {background:#323238;}
++QListView,QTreeView,QTableView {border:1px solid #39393f;border-radius:9px;background:#202025;alternate-background-color:#26262c;color:#e3e3e9;outline:none;selection-color:#a7f87e;selection-background-color:#34462f;gridline-color:#36363d;}
++QListView::item:selected,QTreeView::item:selected,QTableView::item:selected {color:#a8f17f;background:#354731;}
++QListView::item:hover:!selected,QTreeView::item:hover:!selected,QTableView::item:hover:!selected {background:#323239;}
++QListWidget::item,QTreeView::item {padding:4px 2px;}
++QListView#settingsList {border:none;background:#1b1b1f;}
++QHeaderView {background:#303036;border:none;}
++QTableCornerButton::section {background:#303036;border:none;}
++QTextBrowser {background:#242428;color:#e0e0e6;border:1px solid #393941;border-radius:10px;padding:9px;}
++QLabel#sheetTitle {font-size:18px;font-weight:600;color:#f2f2f6;}
++QWidget#profileFields QLabel,QLabel#loaderLabel,QLabel#loaderTitle {font-weight:600;color:#dfdfe7;font-size:13px;}
++QWidget#profileFields QLineEdit,QWidget#profileFields QComboBox,QLineEdit#searchEdit {min-height:36px;background:#2b2b31;border-radius:10px;}
++QWidget#profileFields QComboBox QLineEdit {background:transparent;border:0;min-height:0;padding:0px;}
++QToolButton#iconButton {border:1px solid #4a4a52;border-radius:14px;background:#303036;}
++QToolButton#iconButton:hover {background:#3b4937;border-color:#89e457;}
++QWidget#loaderStrip QPushButton {border-radius:10px;min-height:34px;padding:0 5px;font-size:13px;background:#2d2d34;color:#c0c0ca;border:1px solid #414149;}
++QWidget#loaderStrip QPushButton:hover {background:#393941;color:white;}
++QWidget#loaderStrip QPushButton:checked {background:#35482d;border:1px solid #7dbf54;color:#a2f16b;font-weight:600;}
++QToolButton#filterButton {padding:0 11px;min-height:36px;}
++QToolButton#filterButton::menu-indicator {image:none;}
++QPushButton#refreshBtn,QPushButton#loaderRefreshBtn {padding:0;}
++QMenu#versionFilters {padding:4px;}
++QWidget#filterOptions {background:#29292f;padding:5px;}
++QWidget#VanillaPage QTreeView {border:1px solid #3e3e46; border-radius:12px;background:#25252a;padding:3px;}
++QWidget#VanillaPage QHeaderView::section {background:#2e2e34; padding:8px 11px;color:#bcbcc7;font-size:12px;font-weight:600;}
++QWidget#VanillaPage QTreeView::item {padding:0px;}
++QWidget#ImportPage QLabel#modpackLabel {font-size:15px;font-weight:600;}
++QWidget#ImportPage QLabel#label {color:#9eea71;font-weight:600;}
++QWidget#ImportPage QLineEdit {min-height:38px;}
++QWidget#ImportPage QPushButton {min-height:38px;}
++QWidget#ImportPage QLabel {color:#c6c6ce;}
++QWidget#ImportPage {background:#25252a;}
++QMainWindow#limeEditor QLineEdit {min-height:28px;}
++QMainWindow#limeEditor QToolBar QToolButton {font-size:12px;}
++QMainWindow#limeEditor QPushButton {padding:0 10px;}
++QWidget#VanillaPage QToolButton:focus,QWidget#VanillaPage QPushButton:focus {border-color:#98d972;}
+diff --git a/launcher/resources/backgrounds/lime-up.svg b/launcher/resources/backgrounds/lime-up.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..674dcd4bb9d5b84b1f0aeac995161b4eec45fcc9
+--- /dev/null
++++ b/launcher/resources/backgrounds/lime-up.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M4 10L8 6L12 10" stroke="#ccccd2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+\ No newline at end of file
+diff --git a/launcher/ui/InstanceWindow.cpp b/launcher/ui/InstanceWindow.cpp
+index aefc4735111119a0d93009dd60ecd74b24dbee5a..6458520f8659e150347cc3d3a2eba929b5800bcb 100644
+--- a/launcher/ui/InstanceWindow.cpp
++++ b/launcher/ui/InstanceWindow.cpp
+@@ -34,6 +34,7 @@
+  */
+ 
+ #include "InstanceWindow.h"
++#include "ui/LimeSheet.h"
+ #include "Application.h"
+ 
+ #include <QByteArray>
+@@ -125,6 +126,9 @@ ResourceFolderModel* resourceModelForPageId(MinecraftInstance* instance,
+ InstanceWindow::InstanceWindow(InstancePtr instance, QWidget* parent)
+     : QMainWindow(parent), m_instance(instance)
+ {
++    setObjectName(u"limeEditor"_s);
++    setProperty("instanceName",m_instance->name());
++    setMinimumSize(875,544);
+     setAttribute(Qt::WA_DeleteOnClose);
+     setAcceptDrops(true);
+ 
+@@ -154,7 +158,8 @@ InstanceWindow::InstanceWindow(InstancePtr instance, QWidget* parent)
+     {
+         auto horizontal_layout = new QHBoxLayout();
+         horizontal_layout->setObjectName(QStringLiteral("horizontalLayout"));
+-        horizontal_layout->setContentsMargins(6, -1, 6, -1);
++        horizontal_layout->setContentsMargins(22,11,18,14);
++        horizontal_layout->setSpacing(8);
+ 
+         auto help_button = new QPushButton();
+         help_button->setText(tr("Help"));
+@@ -196,6 +201,14 @@ InstanceWindow::InstanceWindow(InstancePtr instance, QWidget* parent)
+         connect(m_closeButton, &QPushButton::clicked, this,
+                 &InstanceWindow::on_closeButton_clicked);
+ 
++        help_button->setObjectName(u"settingsHelp"_s);
++        if(Lime::turkishUi())
++        {
++            help_button->setText(u"Yardım"_s);
++            m_launchOfflineButton->setText(u"Çevrimdışı başlat"_s);
++            m_launchDemoButton->setText(u"Demo"_s);
++            m_closeButton->setText(u"Kapat"_s);
++        }
+         m_container->addButtons(horizontal_layout);
+     }
+ 
+@@ -208,7 +221,7 @@ InstanceWindow::InstanceWindow(InstancePtr instance, QWidget* parent)
+             APPLICATION->settings()
+                 ->get(u"ConsoleWindowGeometry"_s)
+                 .toByteArray();
+-        restoreGeometry(QByteArray::fromBase64(geometry_base64));
++        if (!restoreGeometry(QByteArray::fromBase64(geometry_base64)) || (width()<960 && !isMaximized())) resize(1080,720);
+     }
+ 
+     // set up instance and launch process recognition
+diff --git a/launcher/ui/LimeControls.h b/launcher/ui/LimeControls.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..db86275e96a7540a091f5526d7626f4afc2a4ad2
+--- /dev/null
++++ b/launcher/ui/LimeControls.h
+@@ -0,0 +1,101 @@
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++
++#include <QAction>
++#include <QIcon>
++#include <QPainter>
++#include <QPainterPath>
++#include <QPushButton>
++#include <QToolButton>
++#include <QPixmap>
++#include <QString>
++
++namespace Lime {
++using namespace Qt::StringLiterals;
++
++// Load at several sizes so the stroke is clean at fractional scale factors.
++inline QIcon glyph(const QString& path, const QString& color = u"#88ed51"_s)
++{
++    QIcon result;
++    for (int side : {20, 24, 32, 40, 48, 64})
++    {
++        const QByteArray xml = uR"(<svg xmlns="http://www.w3.org/2000/svg" width="%1" height="%1" viewBox="0 0 24 24"><path d="%2" fill="none" stroke="%3" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>)"_s.arg(side).arg(path, color).toUtf8();
++        QPixmap picture;
++        if (picture.loadFromData(xml, "SVG"))
++            result.addPixmap(picture);
++    }
++    return result;
++}
++
++class Command final : public QToolButton
++{
++public:
++    Command(QWidget* parent, QAction* action, const QIcon& symbol, const QString& caption = {})
++        : QToolButton(parent), m_action(action)
++    {
++        setText(caption);
++        setIcon(symbol);
++        setCursor(Qt::PointingHandCursor);
++        setIconSize(QSize(23,23));
++        setToolButtonStyle(caption.isEmpty() ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextUnderIcon);
++        connect(this, &QToolButton::clicked, action, &QAction::trigger);
++        connect(action, &QAction::changed, this, &Command::sync);
++        sync();
++    }
++private:
++    void sync()
++    {
++        setEnabled(m_action->isEnabled());
++        setToolTip(m_action->toolTip());
++        setAccessibleName(m_action->text().remove(u'&'));
++    }
++    QAction* m_action;
++};
++
++class Play final : public QPushButton
++{
++public:
++    Play(QWidget* parent, QAction* action) : QPushButton(parent), m_action(action)
++    {
++        setObjectName(u"limePlay"_s);
++        setFixedSize(84,84);
++        setCursor(Qt::PointingHandCursor);
++        connect(this, &QPushButton::clicked, action, &QAction::trigger);
++        connect(action, &QAction::changed, this, &Play::sync);
++        sync();
++    }
++private:
++    void sync()
++    {
++        setEnabled(m_action->isEnabled());
++        setAccessibleName(m_action->text().remove(u'&'));
++        setToolTip(m_action->toolTip());
++    }
++    void paintEvent(QPaintEvent*) override
++    {
++        QPainter p(this);
++        p.setRenderHint(QPainter::Antialiasing);
++        if (isDown()) p.translate(0,2);
++        QPainterPath hex;
++        hex.moveTo(36,4);
++        hex.quadTo(42,0,48,4); hex.lineTo(72,18);
++        hex.quadTo(78,22,78,29); hex.lineTo(78,55);
++        hex.quadTo(78,62,72,66); hex.lineTo(48,80);
++        hex.quadTo(42,84,36,80); hex.lineTo(12,66);
++        hex.quadTo(6,62,6,55); hex.lineTo(6,29);
++        hex.quadTo(6,22,12,18); hex.closeSubpath();
++        QColor bg(132,232,73);
++        if (underMouse()) bg = bg.lighter(112);
++        if (!isEnabled()) bg = QColor(107,110,110);
++        p.fillPath(hex, bg);
++        if (hasFocus()) p.strokePath(hex,QPen(Qt::white,2));
++        QPainterPath arrow;
++        arrow.moveTo(35,33); arrow.quadTo(35,29,39,31);
++        arrow.lineTo(55,40); arrow.quadTo(59,42,55,44);
++        arrow.lineTo(39,53); arrow.quadTo(35,55,35,51);
++        arrow.closeSubpath();
++        p.fillPath(arrow,QColor(23,30,20));
++    }
++    QAction* m_action;
++};
++} // namespace Lime
+diff --git a/launcher/ui/LimeFrame.h b/launcher/ui/LimeFrame.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..db4ab22ef78177b2b2cf52b8bbd6f53e6e1b920e
+--- /dev/null
++++ b/launcher/ui/LimeFrame.h
+@@ -0,0 +1,154 @@
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++#include "LimeControls.h"
++#include "BitCast.h"
++#include <QAbstractNativeEventFilter>
++#include <QApplication>
++#include <QHBoxLayout>
++#include <QLineEdit>
++#include <QMenuBar>
++#include <QWindow>
++#include <QEvent>
++#ifdef Q_OS_WIN
++#include <qt_windows.h>
++#endif
++
++namespace Lime {
++class Frame final : public QObject, public QAbstractNativeEventFilter
++{
++public:
++    Frame(QWidget* host, QHBoxLayout* row, bool dialog, bool turkish)
++        : QObject(host), m_host(host), m_dialog(dialog), m_tr(turkish)
++    {
++#ifdef Q_OS_WIN
++        host->setWindowFlag(Qt::FramelessWindowHint);
++        host->setWindowFlag(Qt::WindowMaximizeButtonHint);
++        if (!dialog)
++        {
++            host->setWindowFlag(Qt::WindowMinimizeButtonHint);
++            auto* minimize = button(row, u"minimizeWindow"_s, m_tr ? u"Küçült"_s : u"Minimize"_s, u"M5 12H19"_s);
++            connect(minimize,&QToolButton::clicked,host,&QWidget::showMinimized);
++        }
++        m_zoom = button(row, u"zoomWindow"_s, QString(), QString());
++        updateZoom();
++        connect(m_zoom,&QToolButton::clicked,this,&Frame::toggleZoom);
++        auto* close = button(row,u"closeWindow"_s, m_tr ? u"Kapat"_s : u"Close"_s,u"M5 5L19 19M5 19L19 5"_s);
++        connect(close,&QToolButton::clicked,host,&QWidget::close);
++        host->installEventFilter(this);
++        qApp->installNativeEventFilter(this);
++#else
++        Q_UNUSED(row);
++#endif
++    }
++    ~Frame() override
++    {
++        if (qApp) qApp->removeNativeEventFilter(this);
++    }
++
++    bool nativeEventFilter(const QByteArray&,void* message,qintptr* result) override
++    {
++#ifdef Q_OS_WIN
++        const auto* msg = static_cast<const MSG*>(message);
++        if (!msg || (msg->message!=WM_NCHITTEST && msg->message!=WM_NCLBUTTONDBLCLK) ||
++            !m_host->isVisible() ||
++            bitCast<WId>(msg->hwnd) != m_host->internalWinId() || m_host->isFullScreen())
++            return false;
++        if (msg->message==WM_NCLBUTTONDBLCLK)
++        {
++            if (msg->wParam!=HTCAPTION) return false;
++            toggleZoom();
++            *result=0;
++            return true;
++        }
++        POINT point{static_cast<short>(LOWORD(msg->lParam)),static_cast<short>(HIWORD(msg->lParam))};
++        if (!ScreenToClient(msg->hwnd,&point)) return false;
++        const auto scale = m_host->devicePixelRatioF();
++        if (scale<=0) return false;
++        const QPoint at(qFloor(point.x/scale),qFloor(point.y/scale));
++        if (!m_host->rect().contains(at)) return false;
++        if (!m_host->isMaximized())
++        {
++            const bool left = at.x()<6;
++            const bool right = at.x()>=m_host->width()-6;
++            const bool top = at.y()<6;
++            const bool bottom = at.y()>=m_host->height()-6;
++            if (top || bottom || left || right)
++            {
++                if (top) *result = left ? HTTOPLEFT : right ? HTTOPRIGHT : HTTOP;
++                else if (bottom) *result = left ? HTBOTTOMLEFT : right ? HTBOTTOMRIGHT : HTBOTTOM;
++                else *result = left ? HTLEFT : HTRIGHT;
++                return true;
++            }
++        }
++        if (at.y() >= (m_dialog ? 64 : 62)) return false;
++        if (m_host->isModal() && !m_host->isEnabled()) return false;
++        for (auto* w=m_host->childAt(at); w && w!=m_host; w=w->parentWidget())
++            if (qobject_cast<QAbstractButton*>(w) || qobject_cast<QLineEdit*>(w) ||
++                qobject_cast<QMenuBar*>(w) || w->objectName()==u"settingsList"_s) return false;
++        *result = HTCAPTION;
++        return true;
++#else
++        Q_UNUSED(message);
++        Q_UNUSED(result);
++        return false;
++#endif
++    }
++private:
++    bool eventFilter(QObject* target,QEvent* ev) override
++    {
++        if (target == m_host && ev->type()==QEvent::WindowStateChange) updateZoom();
++#ifdef Q_OS_WIN
++        if (target == m_host && ev->type()==QEvent::Show && QGuiApplication::platformName()==u"windows"_s)
++        {
++            using SetAttribute = HRESULT(WINAPI*)(HWND,DWORD,LPCVOID,DWORD);
++            if (HMODULE lib=GetModuleHandleW(L"dwmapi.dll"))
++            {
++                auto apply=bitCast<SetAttribute>(GetProcAddress(lib,"DwmSetWindowAttribute"));
++                const DWORD rounded=2;
++                if (apply) apply(bitCast<HWND>(m_host->winId()),33,&rounded,sizeof(rounded));
++            }
++        }
++#endif
++        return QObject::eventFilter(target,ev);
++    }
++    QToolButton* button(QHBoxLayout* row,const QString& name,const QString& tip,const QString& path)
++    {
++        auto* b = new QToolButton(m_host);
++        b->setObjectName(name);
++        b->setFixedSize(34,32);
++        b->setAccessibleName(tip);
++        b->setToolTip(tip);
++        b->setIconSize(QSize(17,17));
++        if (!path.isEmpty()) b->setIcon(glyph(path,u"#e4e5e9"_s));
++        b->setStyleSheet(uR"(
++            QToolButton {background:transparent;border:none;border-radius:9px;padding:0;min-width:34px;min-height:32px;max-width:34px;max-height:32px;}
++            QToolButton:hover { background:rgba(255,255,255,35); }
++            QToolButton:pressed {background:rgba(255,255,255,55);}
++            QToolButton#closeWindow:hover {background:#cb414b;}
++            QToolButton:focus {border:1px solid #87e84e;}
++        )"_s);
++        row->addWidget(b,0,Qt::AlignVCenter);
++        return b;
++    }
++    void toggleZoom()
++    {
++        if (m_host->isMaximized()) m_host->showNormal();
++        else m_host->showMaximized();
++    }
++    void updateZoom()
++    {
++        if (!m_zoom) return;
++        bool full=m_host->isMaximized();
++        const QString tip = full ? (m_tr ? u"Önceki boyut"_s : u"Restore"_s)
++                                 : (m_tr ? u"Büyüt"_s : u"Maximize"_s);
++        m_zoom->setToolTip(tip);
++        m_zoom->setAccessibleName(tip);
++        m_zoom->setIcon(glyph(full ? u"M5 9H15V19H5ZM9 9V5H19V15H15"_s :
++            u"M7 5H17Q19 5 19 7V17Q19 19 17 19H7Q5 19 5 17V7Q5 5 7 5Z"_s,u"#e4e5e9"_s));
++    }
++    QWidget* m_host;
++    bool m_dialog;
++    bool m_tr;
++    QToolButton* m_zoom=nullptr;
++};
++} // namespace Lime
+diff --git a/launcher/ui/LimeSettings.h b/launcher/ui/LimeSettings.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c52e05512ea3631de0505911f47cad6e17de89b
+--- /dev/null
++++ b/launcher/ui/LimeSettings.h
+@@ -0,0 +1,196 @@
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++#include "LimeFrame.h"
++#include <QStyledItemDelegate>
++#include <QStyleOptionViewItem>
++#include <QListView>
++#include <QLabel>
++#include <QCheckBox>
++#include <QGroupBox>
++#include <QTabWidget>
++#include <QComboBox>
++#include "ui/widgets/VersionListView.h"
++#include <QScrollArea>
++#include <QScrollBar>
++#include <QHash>
++#include "Application.h"
++#include "settings/SettingsObject.h"
++
++namespace Lime {
++inline bool turkishUi()
++{
++    return APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s);
++}
++
++class Navigation final : public QStyledItemDelegate
++{
++public:
++    explicit Navigation(QListView* list) : QStyledItemDelegate(list)
++    {
++        const QHash<QString,QString> icons = {
++            {u"vanilla"_s,u"M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22"_s},
++            {u"import"_s,u"M12 3V16M7 11L12 16L17 11M3 15V21H21V15"_s},
++            {u"version"_s,u"M3 7L12 2L21 7L12 12ZM3 12L12 17L21 12M3 17L12 22L21 17"_s},
++            {u"mods"_s,u"M3 4H10V11H3ZM14 4H21V11H14ZM3 15H10V22H3ZM14 18H21M17.5 14.5V21.5"_s},
++            {u"worlds"_s,u"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M2 12H22M12 2C6 8 6 16 12 22C18 16 18 8 12 2"_s},
++            {u"resourcepacks"_s,u"M3 7H21V21H3ZM2 3H22V7H2ZM9 11H15"_s},
++            {u"texturepacks"_s,u"M3 3H21V21H3ZM3 12H21M12 3V21"_s},
++            {u"shaderpacks"_s,u"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5"_s},
++            {u"notes"_s,u"M5 3H19V17L15 21H5ZM9 8H15M9 12H15M14 21V16H19"_s},
++            {u"servers"_s,u"M2 4H22V11H2ZM2 14H22V21H2ZM6 7V8M6 17V18"_s},
++            {u"screenshots"_s,u"M3 4H21V20H3ZM3 17L9 11L13 15L16 12L21 17M15 8H16"_s},
++            {u"settings"_s,u"M3 6H10M14 6H21M3 18H10M14 18H21M10 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M10 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"_s},
++            {u"storage"_s,u"M3 14H21L18 4H6ZM3 14V20H21V14M16 17H18"_s},
++            {u"logs"_s,u"M4 3H20V21H4ZM8 8H16M8 12H16M8 16H13"_s},
++            {u"console"_s,u"M4 6L10 12L4 18M12 18H20"_s},
++            {u"launcher-settings"_s, u"M3 4H21V17H3ZM8 21H16M12 17V21M3 8H21"_s},
++            {u"minecraft-settings"_s,u"M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22M8 5L16 10"_s},
++            {u"java-settings"_s,u"M3 9H17V14Q17 19 12 19H8Q3 19 3 14ZM17 10H19A3 3 0 0 1 19 16H17M3 22H18M7 2Q5 4 7 6M12 2Q10 4 12 6"_s},
++            {u"language-settings"_s,u"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M2 12H22M12 2C6 8 6 16 12 22C18 16 18 8 12 2"_s},
++            {u"custom-commands"_s,u"M4 6L10 12L4 18M12 18H20"_s},
++            {u"proxy-settings"_s,u"M9 3H15V9H9ZM3 16H9V22H3ZM15 16H21V22H15ZM12 9V12M6 16V12H18V16"_s},
++            {u"external-tools"_s,u"M14 5Q17 2 21 3L17 7L18 10L21 11Q21 16 14 15L7 22L3 18L10 11Q9 7 14 5Z"_s},
++            {u"accounts"_s,u"M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21V19Q4 15 12 15Q20 15 20 19V21"_s},
++            {u"apis"_s,u"M8 7L3 12L8 17M16 7L21 12L16 17M14 3L10 21"_s}
++        };
++        for (auto it=icons.cbegin();it!=icons.cend();++it)
++        {
++            m_idle.insert(it.key(),glyph(it.value(),u"#b4b4bf"_s));
++            m_selected.insert(it.key(),glyph(it.value(),u"#92ef60"_s));
++        }
++    }
++    QSize sizeHint(const QStyleOptionViewItem&,const QModelIndex&) const override
++    {
++        return QSize(172,46);
++    }
++    void paint(QPainter* p,const QStyleOptionViewItem& opt,const QModelIndex& index) const override
++    {
++        const bool selected=opt.state.testFlag(QStyle::State_Selected);
++        const bool hovered=opt.state.testFlag(QStyle::State_MouseOver);
++        const QString key=index.data(Qt::UserRole).toString();
++        const QRect box=opt.rect.adjusted(0,2,0,-2);
++        p->save();
++        p->setRenderHint(QPainter::Antialiasing);
++        if (selected || hovered)
++        {
++            p->setPen(Qt::NoPen);
++            p->setBrush(selected ? QColor(52,69,45) : QColor(46,46,51));
++            p->drawRoundedRect(box,11,11);
++        }
++        auto ink=selected ? QColor(155,242,107) : QColor(213,213,219);
++        QIcon icon=selected ? m_selected.value(key) : m_idle.value(key);
++        if (icon.isNull()) icon=index.data(Qt::DecorationRole).value<QIcon>();
++        icon.paint(p,QRect(box.x()+13,box.center().y()-9,19,19));
++        QFont font=opt.font;
++        font.setPixelSize(14);
++        font.setWeight(selected ? QFont::DemiBold : QFont::Medium);
++        p->setFont(font);
++        p->setPen(ink);
++        QRect text=box.adjusted(43,0,-6,0);
++        p->drawText(text,Qt::AlignLeft|Qt::AlignVCenter,
++            p->fontMetrics().elidedText(index.data().toString(),Qt::ElideRight,text.width()));
++        p->restore();
++    }
++private:
++    QHash<QString,QIcon> m_idle,m_selected;
++};
++
++inline void polishPage(QWidget* page)
++{
++    const auto buttons=page->findChildren<QToolButton*>();
++    for (auto* b:buttons)
++    {
++        if (b->text()!=u"..."_s && b->text()!=u"…"_s) continue;
++        b->setIcon(glyph(u"M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18ZM2 9H21"_s,u"#d2d2db"_s));
++        b->setToolButtonStyle(Qt::ToolButtonIconOnly);
++        b->setFixedSize(36,34);
++        b->setCursor(Qt::PointingHandCursor);
++        b->setToolTip(turkishUi() ? u"Göz at"_s : u"Browse"_s);
++    }
++    for (auto* box:page->findChildren<QGroupBox*>())
++    {
++        if (box->layout()) box->layout()->setSpacing(9);
++    }
++
++    if (page->objectName()==u"AccountListPage"_s)
++    {
++        if (auto* list=page->findChild<VersionListView*>(u"listView"_s))
++            list->setEmptyString(turkishUi() ? u"Henüz hesap eklenmedi.\nBaşlamak için Microsoft Ekle’yi seç."_s :
++                u"No accounts yet.\nChoose Add Microsoft to get started."_s);
++        if (auto* action=page->findChild<QAction*>(u"actionAddAuthlibInjector"_s); action && turkishUi())
++            action->setText(u"Authlib-Injector ekle"_s);
++    }
++    if (page->objectName()==u"MinecraftPage"_s && turkishUi())
++    {
++        if(auto* tabs=page->findChild<QTabWidget*>())
++        {
++            tabs->setTabText(0,u"Pencere"_s);
++            tabs->setTabText(1,u"Kütüphaneler"_s);
++            tabs->setTabText(3,u"Oyun süresi"_s);
++        }
++    }
++    if (page->objectName()==u"APIPage"_s && turkishUi())
++    {
++        if (auto* tabs=page->findChild<QTabWidget*>())
++        {
++            tabs->setTabText(0,u"Servisler"_s);
++            tabs->setTabText(1,u"Modrinth kaynakları"_s);
++        }
++        if(auto* box=page->findChild<QGroupBox*>(u"groupBox_resources"_s))
++            box->setTitle(u"Oyun dosyası sunucusu"_s);
++        if(auto* label=page->findChild<QLabel*>(u"label_resources"_s))
++            label->setText(u"Ses ve çeviri gibi oyun dosyaları bu sunucudan indirilir. Mojang’ın sunucusunu veya yerel üst veri sunucunu kullanmak için boş bırak."_s);
++    }
++    if (page->objectName()==u"JavaPage"_s)
++    {
++        if(auto* browse=page->findChild<QPushButton*>(u"javaBrowseBtn"_s))
++        {
++            browse->setFixedSize(40,34);
++            browse->setText(QString());
++            browse->setToolTip(turkishUi() ? u"Göz at"_s : u"Browse"_s);
++            browse->setIcon(glyph(u"M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18ZM2 9H21"_s,u"#d2d2db"_s));
++        }
++        if (!turkishUi()) return;
++        if(auto* box=page->findChild<QGroupBox*>(u"automaticJavaGroupBox"_s))
++            box->setTitle(u"Otomatik Java"_s);
++        if(auto* box=page->findChild<QCheckBox*>(u"automaticJavaCheckbox"_s))
++            box->setText(u"Gerekli Java sürümünü otomatik seç ve indir"_s);
++        if(auto* label=page->findChild<QLabel*>(u"labelJavaProvider"_s))
++            label->setText(u"Java kaynağı"_s);
++    }
++    if (page->objectName()!=u"LauncherPage"_s) return;
++    if (auto* tab=page->findChild<QWidget*>(u"featuresTab"_s))
++    {
++        tab->layout()->setContentsMargins(0,8,0,4);
++        tab->layout()->setSpacing(12);
++    }
++    if (!turkishUi()) return;
++    const QHash<QString,QString> switches={
++        {u"useSystemAccentCheckBox"_s,u"Sistemin vurgu rengini kullan"_s},
++        {u"dynamicAccentCheckBox"_s,u"Vurgu rengini görsele göre ayarla"_s},
++        {u"showCatButtonCheckBox"_s,u"Kedi düğmesini göster"_s}};
++    for(auto it=switches.cbegin();it!=switches.cend();++it)
++        if(auto* box=page->findChild<QCheckBox*>(it.key())) box->setText(it.value());
++    if(auto* combos=page->findChild<QComboBox*>(u"themeComboBoxCatPosition"_s))
++    {
++        const QStringList options={u"Sol üst"_s,u"Sağ üst"_s,u"Sol alt"_s,u"Sağ alt"_s};
++        for(int i=0;i<4;++i) combos->setItemText(i,options.at(i));
++    }
++    const QHash<QString,QString> words={
++        {u"themeCatLabel"_s,u"Kedi"_s},{u"themeCatPositionLabel"_s,u"Konum"_s},
++        {u"labelInstDir"_s,u"Kurulumlar"_s},{u"labelModsDir"_s,u"Modlar"_s},
++        {u"labelIconsDir"_s,u"Simgeler"_s},{u"labelModPlatform"_s,u"Varsayılan mod platformu"_s}
++    };
++    for(auto it=words.cbegin();it!=words.cend();++it)
++        if(auto* label=page->findChild<QLabel*>(it.key())) label->setText(it.value());
++    if(auto* box=page->findChild<QCheckBox*>(u"warnNonModrinthDownloadsBtn"_s))
++        box->setText(u"Modrinth dışından mod indiren paketler için uyar"_s);
++    if(auto* box=page->findChild<QCheckBox*>(u"metadataDisableBtn"_s))
++        box->setText(u"Mod üst verilerini devre dışı bırak"_s);
++    if(auto* tabs=page->findChild<QTabWidget*>(u"tabWidget"_s))
++    {
++        tabs->setTabText(0,u"Genel"_s);
++        tabs->setTabText(1,u"Arayüz"_s);
++    }
++}
++} // namespace Lime
+diff --git a/launcher/ui/LimeSheet.h b/launcher/ui/LimeSheet.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0bdb4ac466bedf59b4a7eeb8792dac020239b1f
+--- /dev/null
++++ b/launcher/ui/LimeSheet.h
+@@ -0,0 +1,52 @@
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++#include "LimeSettings.h"
++#include <QDialog>
++#include <QDialogButtonBox>
++#include <QVBoxLayout>
++#include <QFile>
++
++namespace Lime {
++inline QString sheets()
++{
++    QString css;
++    for (const auto& name:{u":/backgrounds/lime-settings.qss"_s,u":/backgrounds/lime-shell.qss"_s})
++    {
++        QFile file(name);
++        if (file.open(QIODevice::ReadOnly)) css+=QString::fromUtf8(file.readAll())+u'\n';
++    }
++    return css;
++}
++inline void dialogHeader(QDialog* host)
++{
++    auto* layout=qobject_cast<QVBoxLayout*>(host->layout());
++    if (!layout || host->property("limeSheet").toBool()) return;
++    host->setProperty("limeSheet",true);
++    layout->setContentsMargins(18,8,18,16);
++    layout->setSpacing(12);
++    auto* caption=new QHBoxLayout;
++    caption->setSpacing(3);
++    auto* text=new QLabel(host->windowTitle(),host);
++    text->setTextFormat(Qt::PlainText);
++    text->setObjectName(u"sheetTitle"_s);
++    text->setMinimumHeight(46);
++    text->setWordWrap(true);
++    QObject::connect(host,&QWidget::windowTitleChanged,text,&QLabel::setText);
++    caption->addWidget(text,1);
++    new Frame(host,caption,true,turkishUi());
++    layout->insertLayout(0,caption);
++    host->setMinimumWidth(qMax(410,host->minimumWidth()));
++    if (!turkishUi()) return;
++    for(auto* box:host->findChildren<QDialogButtonBox*>())
++    {
++        for(auto* b:box->buttons())
++        {
++            const auto key=box->standardButton(b);
++            if (key==QDialogButtonBox::Ok && b->text()==u"OK"_s) b->setText(u"Tamam"_s);
++            if (key==QDialogButtonBox::Cancel && b->text()==u"Cancel"_s) b->setText(u"İptal"_s);
++            if (key==QDialogButtonBox::Close && b->text()==u"Close"_s) b->setText(u"Kapat"_s);
++            if (key==QDialogButtonBox::Help && b->text()==u"Help"_s) b->setText(u"Yardım"_s);
++        }
++    }
++}
++} // namespace Lime
+diff --git a/launcher/ui/LimeUpdates.h b/launcher/ui/LimeUpdates.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..be85708410b4a0cb82bf2147a2136be8d633423e
+--- /dev/null
++++ b/launcher/ui/LimeUpdates.h
+@@ -0,0 +1,130 @@
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++#include "LimeSettings.h"
++#include <QDate>
++#include <QDir>
++#include <QFileInfo>
++#include <QJsonArray>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QMenu>
++#include <QMessageBox>
++#include <QNetworkAccessManager>
++#include <QNetworkReply>
++#include <QProcess>
++#include <QRegularExpression>
++#include <QTimer>
++#include <QVersionNumber>
++
++namespace Lime {
++class Updates final : public QObject
++{
++public:
++    Updates(QWidget* host, QMenu* toolbar, QMenu* menu)
++        : QObject(host), m_host(host), m_tr(turkishUi())
++    {
++        m_check = new QAction(m_tr ? u"Lime güncellemelerini denetle"_s : tr("Check for Lime updates"), this);
++        m_check->setObjectName(u"limeCheckUpdates"_s);
++        auto* automatic = new QAction(m_tr ? u"Günlük otomatik denetim"_s : tr("Check daily"), this);
++        automatic->setCheckable(true);
++        automatic->setChecked(APPLICATION->settings()->get(u"LimeAutoCheck"_s).toBool());
++        for (auto* target : {toolbar, menu})
++        {
++            target->addSeparator();
++            target->addAction(m_check);
++            target->addAction(automatic);
++        }
++        connect(automatic, &QAction::toggled, this, &Updates::toggle);
++        connect(m_check, &QAction::triggered, this, &Updates::manual);
++        QTimer::singleShot(4500, this, &Updates::daily);
++    }
++
++private:
++    void toggle(bool enabled) { APPLICATION->settings()->set(u"LimeAutoCheck"_s, enabled); }
++    void manual() { start(true); }
++    void daily()
++    {
++        auto settings = APPLICATION->settings();
++        if (settings->get(u"LimeAutoCheck"_s).toBool() &&
++            settings->get(u"LimeLastCheck"_s).toString() != QDate::currentDate().toString(Qt::ISODate))
++            start(false);
++    }
++    void start(bool manualCheck)
++    {
++        if (m_reply)
++        {
++            m_manual |= manualCheck;
++            return;
++        }
++        m_manual = manualCheck;
++        QNetworkRequest request(QUrl(u"https://api.github.com/repos/howllC/PolyMC-Lime/releases/latest"_s));
++        request.setRawHeader("User-Agent", "PolyMC-Lime");
++        request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
++        request.setTransferTimeout(15000);
++        m_reply = m_manager.get(request);
++        connect(m_reply, &QNetworkReply::finished, this, &Updates::finished);
++    }
++    void failed()
++    {
++        if (m_manual)
++            QMessageBox::warning(m_host, u"PolyMC Lime"_s, m_tr ?
++                u"Sürüm bilgisi doğrulanamadı. Lütfen daha sonra tekrar dene."_s :
++                tr("Unable to verify the release. Try again later."));
++    }
++    void finished()
++    {
++        auto* reply = m_reply;
++        m_reply = nullptr;
++        reply->deleteLater();
++        if (reply->error() != QNetworkReply::NoError || reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200)
++            return failed();
++        const auto release = QJsonDocument::fromJson(reply->readAll()).object();
++        const auto tag = release.value(u"tag_name"_s).toString();
++        const QRegularExpression pattern(u"^v[0-9]+[.][0-9]+[.][0-9]+$"_s);
++        if (!pattern.match(tag).hasMatch() || release.value(u"prerelease"_s).toBool(true) || release.value(u"draft"_s).toBool(true))
++            return failed();
++        const auto current = u"3.1.0"_s;
++        QString digest;
++        const auto assets = release.value(u"assets"_s).toArray();
++        for (const auto& item : assets)
++        {
++            const auto asset = item.toObject();
++            if (asset.value(u"name"_s).toString() == u"PolyMC-Lime-Windows-x64.zip"_s)
++                digest = asset.value(u"digest"_s).toString();
++        }
++        if (!QRegularExpression(u"^sha256:[a-f0-9]{64}$"_s).match(digest).hasMatch())
++            return failed();
++        APPLICATION->settings()->set(u"LimeLastCheck"_s, QDate::currentDate().toString(Qt::ISODate));
++        if (QVersionNumber::fromString(tag.mid(1)) <= QVersionNumber::fromString(current))
++        {
++            if (m_manual)
++                QMessageBox::information(m_host, u"PolyMC Lime"_s,
++                    (m_tr ? u"Güncelsin. Yüklü sürüm • Lime %1"_s : tr("Up to date • Lime %1")).arg(current));
++            return;
++        }
++        const auto prompt = m_tr ?
++            u"Lime %1 hazır. İndirip kurmak istiyor musun?\n\nDevam edersen PolyMC kapanacak. Önce oyununu kapat. Hesaplar, ayarlar ve kurulumlar korunacak."_s :
++            tr("Lime %1 is available. Download and install it?\n\nClose your game first. PolyMC will close. Your accounts, settings and instances will be preserved.");
++        if (QMessageBox::question(m_host, u"PolyMC Lime"_s, prompt.arg(tag),
++                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
++            return;
++        const auto path = QCoreApplication::applicationDirPath();
++        if (!QFileInfo::exists(path + u"/portable.txt"_s) ||
++            !QProcess::startDetached(path + u"/LimeUpdate.exe"_s,
++                {tag, digest.mid(7), QString::number(QCoreApplication::applicationPid()), m_tr ? u"tr"_s : u"en"_s}, path))
++        {
++            QMessageBox::warning(m_host, u"PolyMC Lime"_s, m_tr ?
++                u"Güncelleyici açılamadı. GitHub Releases üzerinden taşınabilir paketi indir."_s :
++                tr("Cannot start the updater. Download the portable package from GitHub Releases."));
++            return;
++        }
++        m_host->close();
++    }
++    QWidget* m_host;
++    const bool m_tr;
++    QAction* m_check = nullptr;
++    QNetworkAccessManager m_manager;
++    QNetworkReply* m_reply = nullptr;
++    bool m_manual = false;
++};
++} // namespace Lime
+diff --git a/launcher/ui/LimeVersions.h b/launcher/ui/LimeVersions.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..3824b1457a6988f705fb76e5f44086a0ccca0280
+--- /dev/null
++++ b/launcher/ui/LimeVersions.h
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++#include "LimeSettings.h"
++#include <QHeaderView>
++#include <QTreeView>
++#include <QPainter>
++#include "BaseVersionList.h"
++
++namespace Lime {
++class VersionRows final : public QStyledItemDelegate
++{
++public:
++    explicit VersionRows(QTreeView* view) : QStyledItemDelegate(view), m_turkish(turkishUi()) {}
++    QSize sizeHint(const QStyleOptionViewItem& opt,const QModelIndex& index) const override
++    {
++        auto size=QStyledItemDelegate::sizeHint(opt,index);
++        size.setHeight(38);
++        if (index.column()>0) size.setWidth(qMax(size.width()+24,105));
++        return size;
++    }
++    void paint(QPainter* p,const QStyleOptionViewItem& opt,const QModelIndex& index) const override
++    {
++        const bool active=opt.state.testFlag(QStyle::State_Selected);
++        const bool hover=opt.state.testFlag(QStyle::State_MouseOver);
++        const QRect box=opt.rect;
++        const bool first=index.column()==0;
++        p->save();
++        p->setClipRect(box);
++        p->setRenderHint(QPainter::Antialiasing);
++        p->fillRect(box,active ? QColor(48,65,43) : hover ? QColor(48,48,54) : QColor(37,37,42));
++        p->fillRect(box.x(),box.bottom(),box.width(),1,QColor(52,52,59));
++        QFont font=opt.font;
++        font.setPixelSize(13);
++        font.setWeight(first ? QFont::DemiBold : QFont::Normal);
++        p->setFont(font);
++        const QColor bright(156,241,109);
++        const QColor muted(179,179,191);
++        QRect text=box.adjusted(11,0,-6,0);
++        QString label=index.data().toString();
++        if (first)
++        {
++            const QPoint center(box.left()+20,box.center().y());
++            p->setBrush(Qt::NoBrush);
++            p->setPen(QPen(active ? bright : QColor(108,108,121),1.5));
++            p->drawEllipse(center,6,6);
++            if(active)
++            {
++                p->setPen(Qt::NoPen);
++                p->setBrush(bright);
++                p->drawEllipse(center,3,3);
++            }
++            text.setLeft(box.left()+37);
++            if (index.data(BaseVersionList::RecommendedRole).toBool())
++            {
++                const QString recommended=m_turkish ? u"Önerilen"_s : u"Recommended"_s;
++                const int x=text.left()+p->fontMetrics().horizontalAdvance(label)+12;
++                p->save();
++                font.setPixelSize(11);
++                p->setFont(font);
++                const int width=p->fontMetrics().horizontalAdvance(recommended)+16;
++                if (x+width<box.right())
++                {
++                    const QRect tag(x,box.center().y()-10,width,21);
++                    p->setPen(Qt::NoPen);
++                    p->setBrush(QColor(144,235,92,34));
++                    p->drawRoundedRect(tag,7,7);
++                    p->setPen(bright);
++                    p->drawText(tag,Qt::AlignCenter,recommended);
++                }
++                p->restore();
++            }
++        }
++        else if (m_turkish)
++        {
++            if (label==u"release"_s) label=u"Kararlı"_s;
++            else if (label==u"snapshot"_s) label=u"Önizleme"_s;
++            else if (label==u"old_snapshot"_s) label=u"Eski önizleme"_s;
++            else if (label==u"old_alpha"_s) label=u"Alfa"_s;
++            else if (label==u"old_beta"_s) label=u"Beta"_s;
++            else if (label==u"experiment"_s) label=u"Deneysel"_s;
++        }
++        p->setPen(active ? bright : first ? QColor(238,238,242) : muted);
++        p->drawText(text,Qt::AlignLeft|Qt::AlignVCenter,p->fontMetrics().elidedText(label,Qt::ElideRight,text.width()));
++        p->restore();
++    }
++private:
++    bool m_turkish;
++};
++inline void styleVersions(QWidget* selector)
++{
++    auto* view=selector->findChild<VersionListView*>();
++    if(!view) return;
++    view->setItemDelegate(new VersionRows(view));
++    view->setSelectionBehavior(QAbstractItemView::SelectRows);
++    view->setUniformRowHeights(true);
++    view->setAlternatingRowColors(false);
++    view->setMouseTracking(true);
++    view->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
++    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
++    view->header()->setMinimumSectionSize(90);
++    view->header()->setDefaultAlignment(Qt::AlignLeft|Qt::AlignVCenter);
++    view->setCursor(Qt::PointingHandCursor);
++}
++} // namespace Lime
+diff --git a/launcher/ui/MainWindow.cpp b/launcher/ui/MainWindow.cpp
+index 1ddf92f196745cbd58d33441507b2ab76a34116c..b42afd0fcc125cde712868693a000ffe92e661a4 100644
+--- a/launcher/ui/MainWindow.cpp
++++ b/launcher/ui/MainWindow.cpp
+@@ -43,6 +43,12 @@
+ #include "BuildConfig.h"
+ 
+ #include "MainWindow.h"
++#include "LimeFrame.h"
++#include "LimeUpdates.h"
++#include "themes/ThemeUtils.h"
++#include <QGridLayout>
++#include <QResizeEvent>
++#include <QLocale>
+ 
+ #include <QVariant>
+ #include <QUrl>
+@@ -103,6 +109,7 @@
+ #include "ui/instanceview/InstanceDelegate.h"
+ #include "ui/widgets/LabeledToolButton.h"
+ #include "ui/dialogs/NewInstanceDialog.h"
++#include "ui/dialogs/OfflineLoginDialog.h"
+ #include "ui/dialogs/NewsDialog.h"
+ #include "ui/dialogs/ProgressDialog.h"
+ #include "ui/dialogs/AboutDialog.h"
+@@ -351,6 +358,7 @@ public:
+     QMenu* fileMenu;
+     QMenu* viewMenu;
+     QMenu* profileMenu;
++    QAction* quickAccount = nullptr;
+ 
+     TranslatedAction actionCloseWindow;
+ 
+@@ -362,6 +370,233 @@ public:
+     TranslatedToolbar newsToolBar;
+     QVector<TranslatedToolbar*> all_toolbars;
+ 
++    QAction* brandAction = nullptr;
++    QWidget* detail = nullptr;
++    QWidget* controls = nullptr;
++    QPushButton* title = nullptr;
++    QToolButton* portrait = nullptr;
++    QPushButton* welcome = nullptr;
++    QLabel* hint = nullptr;
++
++    void createLimeLayout(MainWindow* window, QToolButton* accounts)
++    {
++        auto* root = new QWidget(window);
++        root->setObjectName(u"limeRoot"_s);
++        auto* columns = new QHBoxLayout(root);
++        columns->setSpacing(0);
++        columns->setContentsMargins(0,0,0,0);
++        columns->addWidget(window->takeCentralWidget(), 1);
++        window->setCentralWidget(root);
++
++        // Keep the original actions available to shortcuts and the context menu.
++        window->removeToolBar(instanceToolBar);
++        window->addAction(actionAddInstance);
++        for (QAction* item : instanceToolBar->actions().mid(2))
++            if (!item->isSeparator()) window->addAction(item);
++        window->removeToolBar(mainToolBar);
++        window->removeToolBar(newsToolBar);
++        window->addAction(actionSettings);
++        statusBar->hide();
++        mainToolBar->setMovable(false);
++        mainToolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
++        mainToolBar->setIconSize(QSize(21,21));
++        mainToolBar->setFixedHeight(54);
++        foldersMenuButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
++        helpMenuButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
++        mainToolBar->removeAction(actionAddInstance);
++        mainToolBar->addAction(actionAddInstance);
++        actionAddInstance->setIcon(Lime::glyph(u"M12 2L21 7V17L12 22L3 17V7Z M8 12H16M12 8V16"_s,u"#172114"_s));
++        actionSettings->setIcon(Lime::glyph(u"M2 5H11M15 5H22M2 12H6M10 12H22M2 19H14M18 19H22M11 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M14 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"_s,u"#eeeeef"_s));
++        foldersMenuButton->setIcon(Lime::glyph(u"M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18ZM2 9H21"_s,u"#eeeeef"_s));
++        helpMenuButton->setIcon(Lime::glyph(u"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9a3 3 0 1 1 5 2L12 13V14M12 17V17.2"_s,u"#eeeeef"_s));
++        mainToolBar->widgetForAction(actionAddInstance)->setObjectName(u"addGame"_s);
++        actionCAT->setIcon(Lime::glyph(u"M3 9L3 3L9 6Q12 5 15 6L21 3L21 10Q24 20 12 21Q0 20 3 9ZM8 11V12M16 11V12M11 15L12 16L13 15"_s,u"#9aea68"_s));
++        actionMoreNews->setIcon(Lime::glyph(u"M5 8H2V20Q2 21 5 21H20Q22 21 22 19V3H6V18M10 7H18M10 11H18M10 15H14"_s,u"#eeeeef"_s));
++        mainToolBar->insertAction(mainToolBar->actions().at(1),actionMoreNews);
++        auto* spacer = new QWidget(mainToolBar);
++        spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
++        mainToolBar->insertWidget(mainToolBar->actions().first(),spacer);
++        centralLayout->removeWidget(instanceSearch);
++        instanceSearch->setMinimumWidth(100);
++        instanceSearch->setMaximumWidth(208);
++        mainToolBar->insertWidget(mainToolBar->actions().first(),instanceSearch);
++        auto* brand = new QLabel(u"PolyMC"_s);
++        brand->setStyleSheet(u"color:#f2f2f5; font-size:16px; font-weight:650; padding:0 7px 0 3px;"_s);
++        auto* mark = new QLabel;
++        mark->setPixmap(APPLICATION->getThemedIcon(u"logo"_s).pixmap(25,25));
++        brandAction = mainToolBar->insertWidget(mainToolBar->actions().first(),brand);
++        mainToolBar->insertWidget(mainToolBar->actions().first(),mark);
++        centralLayout->insertWidget(0,mainToolBar);
++        window->updateMainToolBar();
++        centralLayout->setContentsMargins(12,8,12,13);
++        accounts->setObjectName(u"limeProfile"_s);
++        accounts->setIconSize(QSize(28,28));
++        accounts->setCursor(Qt::PointingHandCursor);
++        centralLayout->addWidget(accounts,0,Qt::AlignLeft);
++
++        detail = new QWidget(root);
++        detail->setObjectName(u"limeDetail"_s);
++        detail->setFixedWidth(290);
++        columns->addWidget(detail);
++        auto* stack = new QVBoxLayout(detail);
++        stack->setContentsMargins(14,17,14,18);
++        auto* caption = new QHBoxLayout;
++        caption->setSpacing(3);
++        caption->addStretch();
++        new Lime::Frame(window,caption,false,APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s));
++        stack->addLayout(caption);
++        window->setMinimumSize(760,560);
++        stack->addStretch(3);
++        portrait = new QToolButton(detail);
++        portrait->setObjectName(u"portrait"_s);
++        portrait->setIconSize(QSize(108,108));
++        portrait->setFixedSize(122,122);
++        portrait->setCursor(Qt::PointingHandCursor);
++        portrait->setToolTip(actionChangeInstIcon->toolTip());
++        connect(portrait,&QToolButton::clicked,actionChangeInstIcon,&QAction::trigger);
++        stack->addWidget(portrait,0,Qt::AlignHCenter);
++        title = new QPushButton(detail);
++        title->setObjectName(u"limeName"_s);
++        title->setFixedSize(258,44);
++        title->setCursor(Qt::PointingHandCursor);
++        connect(title,&QPushButton::clicked,actionRenameInstance,&QAction::trigger);
++        stack->addWidget(title,0,Qt::AlignHCenter);
++
++        welcome = new QPushButton(detail);
++        welcome->setObjectName(u"welcome"_s);
++        welcome->setCursor(Qt::PointingHandCursor);
++        welcome->setFixedHeight(44);
++        connect(welcome,&QPushButton::clicked,actionAddInstance,&QAction::trigger);
++        stack->addWidget(welcome,0,Qt::AlignHCenter);
++        hint = new QLabel(detail);
++        hint->setAlignment(Qt::AlignCenter);
++        hint->setWordWrap(true);
++        stack->addWidget(hint);
++        controls = new QWidget(detail);
++        auto* body = new QVBoxLayout(controls);
++        body->setContentsMargins(0,8,0,0);
++        body->setSpacing(26);
++        auto* row = new QHBoxLayout();
++        row->setSpacing(16);
++        row->addStretch();
++        auto* more = new QToolButton(controls);
++        more->setText(u"•••"_s);
++        more->setAccessibleName(tr("Launch"));
++        more->setToolTip(tr("Launch"));
++        more->setFixedSize(46,46);
++        more->setPopupMode(QToolButton::InstantPopup);
++        more->setCursor(Qt::PointingHandCursor);
++        auto* menu = new QMenu(more);
++        menu->addAction(actionLaunchInstance);
++        menu->addAction(actionPauseInstance);
++        menu->addAction(actionResumeInstance);
++        menu->addSeparator();
++        menu->addAction(actionMods);
++        menu->addAction(actionWorlds);
++        menu->addAction(actionScreenshots);
++        menu->addAction(actionEditInstNotes);
++        menu->addAction(actionChangeInstGroup);
++        menu->addAction(actionUpdateInstanceFromFile);
++        more->setMenu(menu);
++        more->setObjectName(u"orb"_s);
++        row->addWidget(more);
++        row->addWidget(new Lime::Play(controls,actionLaunchInstance));
++        auto* stop = new Lime::Command(controls,actionKillInstance,
++            Lime::glyph(u"M12 2L21 7V17L12 22L3 17V7Z M9 9L15 15M9 15L15 9"_s,u"#ff6969"_s));
++        stop->setObjectName(u"orb"_s);
++        stop->setFixedSize(46,46);
++        row->addWidget(stop);
++        row->addStretch();
++        body->addLayout(row);
++        auto* grid = new QGridLayout();
++        grid->setHorizontalSpacing(2);
++        grid->setVerticalSpacing(14);
++        const bool turkish = APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s);
++        const QStringList captions = turkish
++            ? QStringList{u"Düzenle"_s,u"Klasör"_s,u"Dışa aktar"_s,u"Kopyala"_s,u"Kısayol"_s,u"Sil"_s}
++            : QStringList{u"Edit"_s,u"Folder"_s,u"Export"_s,u"Duplicate"_s,u"Shortcut"_s,u"Delete"_s};
++        const QList<QAction*> actions = {actionEditInstance,actionViewSelectedInstFolder,
++            actionExportInstance,actionCopyInstance,actionCreateShortcut,actionDeleteInstance};
++        const QStringList paths = {
++            u"M12 2L21 7V17L12 22L3 17V7Z M7 10H11M15 10H17M13 8V12M7 15H9M13 15H17M11 13V17"_s,
++            u"M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z"_s,
++            u"M12 15V2M8 6L12 2L16 6M6 11H4V22H20V11H18"_s,
++            u"M9 2H19Q21 2 21 4V15H16M3 8H15V22H3ZM9 8V2"_s,
++            u"M4 20Q4 8 19 8M14 3L20 8L14 13"_s,
++            u"M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17"_s};
++        for (int i=0;i<6;++i)
++        {
++            if (!actions.at(i)) continue;
++            auto* button = new Lime::Command(controls,actions.at(i),
++                Lime::glyph(paths.at(i),i==5 ? u"#ff575f"_s : u"#86ee4b"_s),captions.at(i));
++            button->setFixedSize(84,68);
++            grid->addWidget(button,i/3,i%3);
++        }
++        body->addLayout(grid);
++        stack->addWidget(controls);
++        stack->addStretch(3);
++        for (QLabel* label : {window->m_statusLeft,window->m_statusCenter})
++        {
++            label->setAlignment(Qt::AlignRight|Qt::AlignVCenter);
++            label->setTextFormat(Qt::PlainText);
++            label->setWordWrap(true);
++            stack->addWidget(label);
++        }
++        stack->setSpacing(5);
++        root->setStyleSheet(uR"(
++            QWidget#limeRoot, QWidget#centralWidget, QToolBar#mainToolBar { background:#201f21; border:0; }
++            QToolBar#mainToolBar { spacing:7px; padding:0px; }
++            QToolBar#mainToolBar::separator { width:1px; background:transparent; }
++            QToolBar#mainToolBar QToolButton, QToolButton#limeProfile, QToolButton#orb {
++                background:rgba(255,255,255,30); border:1px solid rgba(255,255,255,22);
++                color:#f5f4f7; border-radius:20px; min-width:38px; min-height:38px; padding:0px;
++            }
++            QToolButton#limeProfile { padding:0px 15px 0px 8px; font-size:14px; font-weight:600; }
++            QToolBar#mainToolBar QToolButton:hover, QToolButton#limeProfile:hover, QToolButton#orb:hover {background:#55545a;}
++            QToolBar#mainToolBar QToolButton:checked {background:#415336;}
++            QToolButton::menu-indicator {image:none; width:0px;}
++            QToolBar#mainToolBar QToolButton#addGame, QPushButton#welcome { background:#84e849; color:#15210e; border-radius:20px; }
++            QPushButton#welcome { padding:0px 22px; font-size:14px; font-weight:bold; }
++            QToolBar#mainToolBar QToolButton#addGame:hover, QPushButton#welcome:hover {background:#a3fe6d;}
++            QLineEdit#instanceSearch {border:1px solid #454448; border-radius:17px; padding:0 12px; color:#efeff2; background:#2d2c30; min-height:33px; font-size:13px;}
++            QLineEdit#instanceSearch:focus {border-color:#84e849;}
++            QWidget#limeDetail { border-left:1px solid #505056; background:qlineargradient(x1:0,y1:0,x2:0.18,y2:1,stop:0 #373e50,stop:0.28 #454349,stop:0.44 #514035,stop:0.60 #352d2a,stop:0.88 #303038,stop:1 #29272c); }
++            QWidget#limeDetail QLabel { color:#c0bdc3; font-size:13px; background:transparent; }
++            QWidget#limeDetail QToolButton { color:#e1dfe3; font-size:13px; border:0; border-radius:12px; background:transparent; padding:0; }
++            QPushButton#limePlay { min-height:84px; max-height:84px; padding:0; border:0; background:transparent; }
++            QWidget#limeDetail QToolButton:disabled { color:#8a898c; }
++            QWidget#limeDetail QToolButton#portrait:hover {background:transparent;}
++            QWidget#limeDetail QToolButton#orb { background:rgba(255,255,255,28); border:1px solid rgba(255,255,255,30); border-radius:21px; }
++            QPushButton#limeName { background:transparent; font-size:24px; font-weight:bold; color:white; border:none; border-radius:12px; }
++            QWidget#limeDetail QToolButton:hover, QWidget#limeDetail QToolButton#orb:hover, QPushButton#limeName:hover { background:rgba(255,255,255,26); }
++            QWidget#limeDetail QToolButton:focus, QPushButton#limeName:focus {border:1px solid #84e849;}
++        )"_s);
++        showSelection(QString());
++    }
++
++    void showSelection(const QString& name)
++    {
++        const bool selected = !name.isEmpty();
++        controls->setVisible(selected);
++        welcome->setVisible(!selected);
++        hint->setVisible(!selected);
++        portrait->setAttribute(Qt::WA_TransparentForMouseEvents, !selected);
++        portrait->setFocusPolicy(selected ? Qt::StrongFocus : Qt::NoFocus);
++        title->setEnabled(selected);
++        title->setVisible(selected);
++        if (!selected)
++        {
++            const bool turkish = APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s);
++            welcome->setText(turkish ? u"+  Yeni kurulum"_s : u"+  Add instance"_s);
++            hint->setText(turkish ? u"Başlamak için bir kurulum seç veya oluştur."_s : u"Select or create an instance to play."_s);
++            const auto logo = APPLICATION->getThemedIcon(u"logo"_s);
++            portrait->setIcon(logo);
++        }
++        const QString label = selected ? name : u"PolyMC"_s;
++        title->setText(title->fontMetrics().elidedText(label,Qt::ElideRight,242).replace(u"&"_s,u"&&"_s));
++        title->setToolTip(selected ? name : QString());
++    }
++
+     void createMainToolbarActions(MainWindow* window)
+     {
+         actionAddInstance = TranslatedAction(window);
+@@ -540,7 +775,7 @@ public:
+ 
+         mainToolBar->addAction(actionAddInstance);
+ 
+-        mainToolBar->addSeparator();
++
+ 
+         QWidgetAction* folders_button_action = new QWidgetAction(window);
+         folders_button_action->setDefaultWidget(foldersMenuButton);
+@@ -587,7 +822,7 @@ public:
+             mainToolBar->addAction(actionCheckUpdate);
+         }
+ 
+-        mainToolBar->addSeparator();
++
+ 
+         mainToolBar->addAction(actionCAT);
+ 
+@@ -707,6 +942,7 @@ public:
+     // conditions (e.g. a running instance) won't be changed.
+     void setInstanceActionsEnabled(bool enabled)
+     {
++        if (QAction* shortcut = actionCreateShortcut) shortcut->setEnabled(enabled);
+         actionEditInstance->setEnabled(enabled);
+         actionEditInstNotes->setEnabled(enabled);
+         actionMods->setEnabled(enabled);
+@@ -1065,7 +1301,7 @@ public:
+         {
+             window->setObjectName(QStringLiteral("MainWindow"));
+         }
+-        window->resize(800, 600);
++        window->resize(980, 700);
+         window->setWindowIcon(APPLICATION->getThemedIcon(u"logo"_s));
+         window->setWindowTitle(APPLICATION->applicationDisplayName());
+ #ifndef QT_NO_ACCESSIBILITY
+@@ -1128,8 +1364,9 @@ public:
+         }
+         changeIconButton->setToolTip(actionChangeInstIcon->toolTip());
+         renameButton->setToolTip(actionRenameInstance->toolTip());
+-        instanceSearch->setPlaceholderText(tr("Search instances..."));
+-        instanceSearch->setAccessibleName(tr("Search instances"));
++        const bool turkish = APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s);
++        instanceSearch->setPlaceholderText(turkish ? u"Kurulum ara"_s : tr("Search instances..."));
++        instanceSearch->setAccessibleName(turkish ? u"Kurulum ara"_s : tr("Search instances"));
+ 
+         // playtime counter
+         if (window->m_statusCenter)
+@@ -1189,6 +1426,7 @@ MainWindow::MainWindow(QWidget* parent)
+     // Create the instance list widget
+     {
+         view = new InstanceView(ui->centralWidget);
++        view->setStyleSheet(u"InstanceView {background:#201f21; color:#f2f1f4; font-size:14px; font-weight:500; border:0;}"_s);
+ 
+         view->setSelectionMode(QAbstractItemView::SingleSelection);
+         // FIXME: leaks ListViewDelegate
+@@ -1276,12 +1514,14 @@ MainWindow::MainWindow(QWidget* parent)
+     statusBar()->addPermanentWidget(m_statusLeft, 1);
+     statusBar()->addPermanentWidget(m_statusCenter, 0);
+ 
+-    // Add "manage accounts" button, right align
+-    QWidget* spacer = new QWidget();
+-    spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+-    ui->mainToolBar->addWidget(spacer);
+-
+     accountMenu = new QMenu(this);
++    accountMenu->setObjectName(u"profilesPopup"_s);
++    ui->quickAccount=new QAction(this);
++    ui->quickAccount->setObjectName(u"quickAccount"_s);
++    ui->quickAccount->setIcon(Lime::glyph(u"M5 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M2 21V19Q2 15 9 15Q13 15 14 16M19 11V19M15 15H23"_s));
++    ui->quickAccount->setShortcut(QKeySequence(u"Ctrl+Shift+A"_s));
++    addAction(ui->quickAccount);
++    connect(ui->quickAccount,&QAction::triggered,this,&MainWindow::addLocalProfile);
+     // Use undocumented property...
+     // https://stackoverflow.com/questions/7121718/create-a-scrollbar-in-a-submenu-qt
+     accountMenu->setStyleSheet(u"QMenu { menu-scrollable: 1; }"_s);
+@@ -1292,10 +1532,10 @@ MainWindow::MainWindow(QWidget* parent)
+     accountMenuButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+     accountMenuButton->setIcon(APPLICATION->getThemedIcon(u"noaccount"_s));
+ 
+-    QWidgetAction* account_menu_button_action = new QWidgetAction(this);
+-    account_menu_button_action->setDefaultWidget(accountMenuButton);
+-
+-    ui->mainToolBar->addAction(account_menu_button_action);
++    ui->createLimeLayout(this, accountMenuButton);
++#ifdef Q_OS_WIN
++    new Lime::Updates(this, ui->helpMenuButton->menu(), ui->helpMenu);
++#endif
+ 
+     // Update the menu when the active account changes.
+     connect(APPLICATION->accounts(), &AccountList::defaultAccountChanged, this,
+@@ -1375,14 +1615,15 @@ void MainWindow::retranslateUi()
+ 
+     if (m_selectedInstance)
+     {
+-        m_statusLeft->setText(m_selectedInstance->getStatusbarDescription());
++        refreshLimeStatus();
+     }
+     else
+     {
+-        m_statusLeft->setText(tr("No instance selected"));
++        m_statusLeft->clear();
+     }
+ 
+     ui->retranslateUi(this);
++    if (!m_selectedInstance) ui->showSelection(QString());
+ }
+ 
+ MainWindow::~MainWindow()
+@@ -1392,6 +1633,7 @@ MainWindow::~MainWindow()
+ QMenu* MainWindow::createPopupMenu()
+ {
+     QMenu* filtered_menu = QMainWindow::createPopupMenu();
++    if (!filtered_menu) return nullptr;
+     filtered_menu->removeAction(ui->mainToolBar->toggleViewAction());
+     return filtered_menu;
+ }
+@@ -1500,6 +1742,7 @@ void MainWindow::selectFirstInstance()
+ 
+ void MainWindow::focusInstanceSearch()
+ {
++    if (ui->mainToolBar->isHidden()) ui->mainToolBar->show();
+     ui->instanceSearch->setFocus();
+     ui->instanceSearch->selectAll();
+ }
+@@ -1763,6 +2006,10 @@ void MainWindow::repopulateAccountsMenu()
+ 
+     accountMenu->addSeparator();
+     ui->profileMenu->addSeparator();
++    ui->quickAccount->setText(APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s)
++        ? u"Çevrimdışı hesap ekle"_s : tr("Add offline account"));
++    accountMenu->addAction(ui->quickAccount);
++    ui->profileMenu->addAction(ui->quickAccount);
+     accountMenu->addAction(ui->actionManageAccounts);
+     ui->profileMenu->addAction(ui->actionManageAccounts);
+ }
+@@ -1959,32 +2206,11 @@ void MainWindow::setCatBackground(bool enabled)
+             cat += u"Cat"_s;
+         }
+ 
+-        QString cat_position = APPLICATION->settings()
+-                                   ->get(u"CatPosition"_s)
+-                                   .toString()
+-                                   .toLower()
+-                                   .trimmed();
+-        if (cat_position != "top left"_L1 && cat_position != "bottom left"_L1 &&
+-            cat_position != "bottom right"_L1 && cat_position != "top right"_L1)
+-        {
+-            cat_position = u"top right"_s;
+-        }
+-
+-        view->setStyleSheet(uR"(
+-InstanceView
+-{
+-    background-image: url(:/backgrounds/%1);
+-    background-attachment: fixed;
+-    background-clip: padding;
+-    background-position: %2;
+-    background-repeat: none;
+-    background-color:palette(base);
+-})"_s
+-                                .arg(cat, cat_position));
++        view->setBackdrop(QPixmap(u":/backgrounds/"_s + cat));
+     }
+     else
+     {
+-        view->setStyleSheet(QString());
++        view->setBackdrop(QPixmap());
+     }
+ }
+ 
+@@ -2149,9 +2375,7 @@ void MainWindow::iconUpdated(QString icon)
+ {
+     if (icon == m_currentInstIcon)
+     {
+-        const auto instance_icon = APPLICATION->icons()->getIcon(m_currentInstIcon);
+-        ui->actionChangeInstIcon->setIcon(instance_icon);
+-        ui->changeIconButton->setIcon(instance_icon);
++        updateInstanceToolIcon(icon);
+     }
+     if (view && view->viewport())
+     {
+@@ -2165,6 +2389,9 @@ void MainWindow::updateInstanceToolIcon(const QString& key)
+     const auto icon = APPLICATION->icons()->getIcon(m_currentInstIcon);
+     ui->actionChangeInstIcon->setIcon(icon);
+     ui->changeIconButton->setIcon(icon);
++    if (ui->portrait && m_selectedInstance)
++        ui->portrait->setIcon(ThemeUtils::renderCrispIconPixmap(
++            icon,QSize(108,108),ui->portrait->devicePixelRatioF()));
+ }
+ 
+ void MainWindow::onThemeOrAccentChanged()
+@@ -2418,6 +2645,26 @@ void MainWindow::on_actionScreenshots_triggered()
+     APPLICATION->showInstanceWindow(m_selectedInstance, u"screenshots"_s);
+ }
+ 
++void MainWindow::addLocalProfile()
++{
++    auto* accounts=APPLICATION->accounts();
++    if (!accounts->drmCheck())
++    {
++        const bool turkish=APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s);
++        QMessageBox::information(this, u"PolyMC"_s, turkish
++            ? u"Önce Minecraft sahibi bir Microsoft hesabı eklemen gerekiyor."_s
++            : tr("You must add a Microsoft account that owns Minecraft before you can add an offline account."));
++        on_actionManageAccounts_triggered();
++        return;
++    }
++    auto account=OfflineLoginDialog::newAccount(this,QString());
++    if (account)
++    {
++        accounts->addAccount(account);
++        accounts->setDefaultAccount(account);
++    }
++}
++
+ void MainWindow::on_actionManageAccounts_triggered()
+ {
+     APPLICATION->ShowGlobalSettings(this, u"accounts"_s);
+@@ -2589,6 +2836,25 @@ void MainWindow::closeEvent(QCloseEvent* event)
+     Q_EMIT isClosing();
+ }
+ 
++void MainWindow::resizeEvent(QResizeEvent* event)
++{
++    if (ui->brandAction)
++    {
++        const int w=event->size().width();
++        ui->brandAction->setVisible(w>=876);
++        ui->instanceSearch->setMaximumWidth(w<820 ? 114 : w<926 ? 145 : 208);
++        const bool compact=event->size().height()<615;
++        if (ui->portrait)
++        {
++            const int side=compact ? 80 : 122;
++            ui->portrait->setFixedSize(side,side);
++            ui->portrait->setIconSize(compact ? QSize(72,72) : QSize(108,108));
++            if (ui->controls) ui->controls->layout()->setSpacing(compact ? 10 : 26);
++        }
++    }
++    QMainWindow::resizeEvent(event);
++}
++
+ void MainWindow::changeEvent(QEvent* event)
+ {
+     if (event->type() == QEvent::LanguageChange)
+@@ -2717,7 +2983,8 @@ void MainWindow::instanceChanged(const QModelIndex& current,
+         ui->actionUpdateInstanceFromFile->setEnabled(
+             !m_selectedInstance->isRunning());
+         ui->renameButton->setText(m_selectedInstance->name());
+-        m_statusLeft->setText(m_selectedInstance->getStatusbarDescription());
++        ui->showSelection(m_selectedInstance->name());
++        refreshLimeStatus();
+         updateStatusCenter();
+         updateInstanceToolIcon(m_selectedInstance->iconKey());
+ 
+@@ -2785,6 +3052,8 @@ void MainWindow::selectionBad()
+                    &MainWindow::onSuspendStatusChanged);
+     }
+     m_selectedInstance = nullptr;
++    ui->showSelection(QString());
++    m_statusLeft->clear();
+ 
+     statusBar()->clearMessage();
+     ui->instanceToolBar->setEnabled(false);
+@@ -2851,13 +3120,47 @@ void MainWindow::checkInstancePathForProblems()
+     }
+ }
+ 
++void MainWindow::refreshLimeStatus()
++{
++    QString text = m_selectedInstance->getStatusbarDescription();
++    text.replace(u", "_s,u"\n"_s);
++    auto* game = m_selectedInstance.get();
++    if (game && game->lastLaunch()>0 && game->settings()->get(u"ShowGameTime"_s).toBool())
++    {
++        const QDateTime date = QDateTime::fromMSecsSinceEpoch(game->lastLaunch());
++        const QString stamp = date.toString(u"dd.MM.yy HH:mm"_s);
++        const bool turkish = APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s);
++        if (turkish && text.startsWith(u"Minecraft "_s))
++        {
++            text = text.section(u'\n',0,0).trimmed();
++            text += u"\nSon oynama: "_s + stamp;
++            if (game->lastTimePlayed()>0)
++                text += u"\nSon oturum: "_s + Time::prettifyDuration(game->lastTimePlayed());
++            if (game->totalTimePlayed()>0)
++                text += u"\nBu kurulum: "_s + Time::prettifyDuration(game->totalTimePlayed());
++            if (game->hasCrashed()) text += u"\nOyun çöktü"_s;
++            m_statusLeft->setText(text);
++            return;
++        }
++        const QString last = (turkish ? u"Son oynama: "_s : u"Last played: "_s) + stamp;
++        const auto split = text.indexOf(u'\n');
++        if (split < 0) text += u"\n"_s + last;
++        else text.insert(split,u"\n"_s + last);
++    }
++    m_statusLeft->setText(text);
++}
++
+ void MainWindow::updateStatusCenter()
+ {
+     m_statusCenter->setVisible(
+         APPLICATION->settings()->get(u"ShowGlobalGameTime"_s).toBool());
+ 
+     const int64_t time_played = APPLICATION->instances()->getTotalPlayTime();
+-    if (time_played > 0)
++    if (APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s))
++    {
++        m_statusCenter->setText(u"Toplam süre: "_s + Time::prettifyDuration(time_played));
++    }
++    else if (time_played > 0)
+     {
+         m_statusCenter->setText(
+             tr("Total playtime: %1").arg(Time::prettifyDuration(time_played)));
+diff --git a/launcher/ui/MainWindow.h b/launcher/ui/MainWindow.h
+index 789988ed0fdcf07c6deb84cc9ecdf83dd085b78b..441a88ac3931ee96a0deedd17d18a36e7f51657f 100644
+--- a/launcher/ui/MainWindow.h
++++ b/launcher/ui/MainWindow.h
+@@ -76,6 +76,7 @@ public:
+     bool eventFilter(QObject* obj, QEvent* ev) override;
+     void closeEvent(QCloseEvent* event) override;
+     void changeEvent(QEvent* event) override;
++    void resizeEvent(QResizeEvent* event) override;
+ 
+     void checkInstancePathForProblems();
+ 
+@@ -189,6 +190,7 @@ private Q_SLOTS:
+     void updateMainToolBar();
+ 
+     void updateToolsMenu();
++    void refreshLimeStatus();
+ 
+     void instanceActivated(QModelIndex index);
+ 
+@@ -205,6 +207,7 @@ private Q_SLOTS:
+     void defaultAccountChanged();
+ 
+     void changeActiveAccount();
++    void addLocalProfile();
+ 
+     void repopulateAccountsMenu();
+ 
+diff --git a/launcher/ui/dialogs/AboutDialog.cpp b/launcher/ui/dialogs/AboutDialog.cpp
+index 447347baa97d881c2129515381390802d18c6c3a..97d5ce69f05a72eb4fb030a73fa6f911a7ae1b31 100644
+--- a/launcher/ui/dialogs/AboutDialog.cpp
++++ b/launcher/ui/dialogs/AboutDialog.cpp
+@@ -33,6 +33,7 @@
+  *      limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "AboutDialog.h"
+ #include "BuildConfig.h"
+ #include "ui_AboutDialog.h"
+@@ -167,6 +168,7 @@ AboutDialog::AboutDialog(QWidget* parent)
+     : QDialog(parent), ui(new Ui::AboutDialog)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+ 
+     const QString launcher_name = BuildConfig.LAUNCHER_NAME;
+ 
+diff --git a/launcher/ui/dialogs/CopyInstanceDialog.cpp b/launcher/ui/dialogs/CopyInstanceDialog.cpp
+index 02a0111edb2f9fec47c6a86fa147e34de33d4175..cf3e440fc20b585cd0275a24a38d6abaabb76b8b 100644
+--- a/launcher/ui/dialogs/CopyInstanceDialog.cpp
++++ b/launcher/ui/dialogs/CopyInstanceDialog.cpp
+@@ -33,6 +33,7 @@
+  *      limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include <QDialogButtonBox>
+ #include <QLayout>
+ #include <QPushButton>
+@@ -54,9 +55,13 @@ CopyInstanceDialog::CopyInstanceDialog(InstancePtr original, QWidget* parent)
+     : QDialog(parent), ui(new Ui::CopyInstanceDialog), m_original(original)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+     setWindowIcon(APPLICATION->getThemedIcon(u"copy"_s));
+-    resize(minimumSizeHint());
+-    layout()->setSizeConstraint(QLayout::SetFixedSize);
++    ui->line->hide();
++    ui->iconButton->setIconSize(QSize(56,56));
++    ui->iconButton->setFixedSize(74,74);
++    ui->iconBtnLayout->setStretch(1,1);
++    resize(440,minimumSizeHint().height());
+ 
+     InstIconKey = original->iconKey();
+     ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
+diff --git a/launcher/ui/dialogs/CopyInstanceDialog.ui b/launcher/ui/dialogs/CopyInstanceDialog.ui
+index d98042d254f08980374cbd13881fa143bafcf3be..489b4827fc58a354bd92fca48bbbaabc1bff316a 100644
+--- a/launcher/ui/dialogs/CopyInstanceDialog.ui
++++ b/launcher/ui/dialogs/CopyInstanceDialog.ui
+@@ -22,19 +22,6 @@
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="iconBtnLayout">
+-     <item>
+-      <spacer name="iconBtnLeftSpacer">
+-       <property name="orientation">
+-        <enum>Qt::Horizontal</enum>
+-       </property>
+-       <property name="sizeHint" stdset="0">
+-        <size>
+-         <width>40</width>
+-         <height>20</height>
+-        </size>
+-       </property>
+-      </spacer>
+-     </item>
+      <item>
+       <widget class="QToolButton" name="iconButton">
+        <property name="iconSize">
+@@ -46,26 +33,13 @@
+       </widget>
+      </item>
+      <item>
+-      <spacer name="iconBtnRightSpacer">
+-       <property name="orientation">
+-        <enum>Qt::Horizontal</enum>
+-       </property>
+-       <property name="sizeHint" stdset="0">
+-        <size>
+-         <width>40</width>
+-         <height>20</height>
+-        </size>
+-       </property>
+-      </spacer>
+-     </item>
+-    </layout>
+-   </item>
+-   <item>
+-    <widget class="QLineEdit" name="instNameTextBox">
++      <widget class="QLineEdit" name="instNameTextBox">
+      <property name="placeholderText">
+       <string>Name</string>
+      </property>
+     </widget>
++     </item>
++    </layout>
+    </item>
+    <item>
+     <widget class="Line" name="line">
+diff --git a/launcher/ui/dialogs/ExportInstanceDialog.cpp b/launcher/ui/dialogs/ExportInstanceDialog.cpp
+index 9ec0fa9c55a20824b2e1a095792b7d5f294839d5..8985f7bd846708646927ff695fc4d88f15d2b903 100644
+--- a/launcher/ui/dialogs/ExportInstanceDialog.cpp
++++ b/launcher/ui/dialogs/ExportInstanceDialog.cpp
+@@ -33,6 +33,7 @@
+  *      limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "ExportInstanceDialog.h"
+ #include "Logging.h"
+ #include "ui_ExportInstanceDialog.h"
+@@ -380,6 +381,7 @@ ExportInstanceDialog::ExportInstanceDialog(InstancePtr instance,
+     : QDialog(parent), ui(new Ui::ExportInstanceDialog), m_instance(instance)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+     auto* model = new QFileSystemModel(this);
+     proxyModel = new PackIgnoreProxy(m_instance, this);
+     loadPackIgnore();
+diff --git a/launcher/ui/dialogs/IconPickerDialog.cpp b/launcher/ui/dialogs/IconPickerDialog.cpp
+index 419440fb032b71ed1a9a6c82bf3ba0862df82fb2..c25d6a95323cc31e8e6bddb1c14c1aba90cd99f4 100644
+--- a/launcher/ui/dialogs/IconPickerDialog.cpp
++++ b/launcher/ui/dialogs/IconPickerDialog.cpp
+@@ -13,6 +13,7 @@
+  * limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include <QKeyEvent>
+ #include <QPushButton>
+ #include <QFileDialog>
+@@ -37,8 +38,11 @@ IconPickerDialog::IconPickerDialog(QWidget* parent)
+     : QDialog(parent), ui(new Ui::IconPickerDialog)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+     setWindowModality(Qt::WindowModal);
+ 
++    resize(780,570);
++    if(Lime::turkishUi()) setWindowTitle(u"Simge seç"_s);
+     auto* contents_widget = ui->iconView;
+     contents_widget->setViewMode(QListView::IconMode);
+     contents_widget->setFlow(QListView::LeftToRight);
+diff --git a/launcher/ui/dialogs/LoginDialog.cpp b/launcher/ui/dialogs/LoginDialog.cpp
+index 9786d68c9bdd5c26b7945794ca2bc77816cdc34f..7d61798e265afa789ff66dbf893395b7d69f1908 100644
+--- a/launcher/ui/dialogs/LoginDialog.cpp
++++ b/launcher/ui/dialogs/LoginDialog.cpp
+@@ -13,6 +13,7 @@
+  * limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "LoginDialog.h"
+ #include "ui_LoginDialog.h"
+ 
+@@ -28,6 +29,7 @@ LoginDialog::LoginDialog(QWidget* parent, AccountType type)
+     : QDialog(parent), ui(new Ui::LoginDialog), m_accountType{type}
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+     ui->authlibInjectorBaseTextBox->setVisible(m_accountType ==
+                                                AccountType::AuthlibInjector);
+     ui->progressBar->setVisible(false);
+diff --git a/launcher/ui/dialogs/MSALoginDialog.cpp b/launcher/ui/dialogs/MSALoginDialog.cpp
+index d7c0b38a80403a9913490cd4cd7d120539396ff6..e0e59e05e6bb9a26120133e75f9f642a506b85d3 100644
+--- a/launcher/ui/dialogs/MSALoginDialog.cpp
++++ b/launcher/ui/dialogs/MSALoginDialog.cpp
+@@ -33,6 +33,7 @@
+  *      limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "MSALoginDialog.h"
+ #include "ui_MSALoginDialog.h"
+ 
+@@ -85,6 +86,7 @@ MSALoginDialog::MSALoginDialog(QWidget* parent)
+     : QDialog(parent), ui(new Ui::MSALoginDialog)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+     ui->verticalLayout->setSizeConstraint(QLayout::SetFixedSize);
+     ui->qrCodeLabel->setVisible(false);
+     ui->progressBar->setVisible(false);
+diff --git a/launcher/ui/dialogs/ModDownloadDialog.cpp b/launcher/ui/dialogs/ModDownloadDialog.cpp
+index 039b37889385b4ba2224e877664fabacddf50265..8487c08caed75f15bed51011569324e699f096f9 100644
+--- a/launcher/ui/dialogs/ModDownloadDialog.cpp
++++ b/launcher/ui/dialogs/ModDownloadDialog.cpp
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include "ModDownloadDialog.h"
++#include "ui/LimeSheet.h"
+ #include "Logging.h"
+ 
+ #include "Application.h"
+@@ -75,7 +76,9 @@ ModDownloadDialog::ModDownloadDialog(ResourceFolderModel* mods,
+         new QDialogButtonBox(QDialogButtonBox::Help | QDialogButtonBox::Ok |
+                              QDialogButtonBox::Cancel);
+ 
+-    m_container = new PageContainer(this);
++    m_verticalLayout->setContentsMargins(1,1,1,1);
++    m_buttons->setContentsMargins(0,12,18,15);
++    m_container = new PageContainer(this,QString(),this);
+     m_container->setSizePolicy(QSizePolicy::Policy::Preferred,
+                                QSizePolicy::Policy::Expanding);
+     m_container->layout()->setContentsMargins(0, 0, 0, 0);
+@@ -116,10 +119,21 @@ ModDownloadDialog::ModDownloadDialog(ResourceFolderModel* mods,
+ 
+     setWindowModality(Qt::WindowModal);
+     setWindowTitle(dialogTitle());
++    ok_button->setObjectName(u"settingsDone"_s);
++    ok_button->setStyleSheet(u"QPushButton {min-width:162px;min-height:36px;padding:0 12px;}"_s);
++    help_button->setObjectName(u"settingsHelp"_s);
++    if(Lime::turkishUi())
++    {
++        ok_button->setText(u"İncele ve onayla"_s);
++        cancel_button->setText(u"İptal"_s);
++        help_button->setText(u"Yardım"_s);
++    }
++    setMinimumSize(880,550);
+ 
+     restoreGeometry(QByteArray::fromBase64(
+         APPLICATION->settings()->get(u"ModDownloadGeometry"_s).toByteArray()));
+ 
++    if(width()<960 && !isMaximized()) resize(1060,714);
+     m_container->selectPage(APPLICATION->settings()
+                                 ->get(u"DefaultModPlatform"_s)
+                                 .toString()
+diff --git a/launcher/ui/dialogs/NewComponentDialog.cpp b/launcher/ui/dialogs/NewComponentDialog.cpp
+index 0c7177b69e7ad85c9260142ea4c8d0fda621addb..8cd8e3a932b06188fc9dac7028c60e8a8d887c92 100644
+--- a/launcher/ui/dialogs/NewComponentDialog.cpp
++++ b/launcher/ui/dialogs/NewComponentDialog.cpp
+@@ -33,6 +33,7 @@
+  *      limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "NewComponentDialog.h"
+ #include "ui_NewComponentDialog.h"
+ 
+@@ -50,6 +51,7 @@ NewComponentDialog::NewComponentDialog(const QString& name,
+     : QDialog(parent), ui(new Ui::NewComponentDialog)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+     setWindowIcon(APPLICATION->getThemedIcon(u"copy"_s));
+     resize(minimumSizeHint());
+ 
+diff --git a/launcher/ui/dialogs/NewInstanceDialog.cpp b/launcher/ui/dialogs/NewInstanceDialog.cpp
+index 934327d3ba7cf343810e45608a8ceeaab7098666..1ae6dd3c5ea64a0e17f2a2714953fc3c01d7838f 100644
+--- a/launcher/ui/dialogs/NewInstanceDialog.cpp
++++ b/launcher/ui/dialogs/NewInstanceDialog.cpp
+@@ -35,6 +35,8 @@
+ 
+ #include "Application.h"
+ #include "NewInstanceDialog.h"
++#include "ui/LimeSettings.h"
++#include "ui/themes/ThemeUtils.h"
+ #include "ui_NewInstanceDialog.h"
+ 
+ #include <icons/IconList.h>
+@@ -69,11 +71,26 @@ NewInstanceDialog::NewInstanceDialog(const QString& group, const QString& url,
+     : QDialog(parent), ui(new Ui::NewInstanceDialog)
+ {
+     ui->setupUi(this);
++    setMinimumSize(810,535);
++    ui->verticalLayout->setContentsMargins(1,1,1,1);
++    ui->iconButton->setFixedSize(62,62);
++    ui->iconButton->setCursor(Qt::PointingHandCursor);
++    ui->nameLabel->setBuddy(ui->instNameTextBox);
++    ui->groupLabel->setBuddy(ui->groupBox);
++    ui->profileFields->setFixedHeight(64);
++    const bool turkish=Lime::turkishUi();
++    ui->iconButton->setToolTip(turkish ? u"Simgeyi değiştir"_s : u"Change icon"_s);
++    if (turkish)
++    {
++        setWindowTitle(u"Yeni profil"_s);
++        ui->nameLabel->setText(u"Profil adı"_s);
++        ui->groupLabel->setText(u"Grup"_s);
++    }
+ 
+     setWindowIcon(APPLICATION->getThemedIcon(u"new"_s));
+ 
+     InstIconKey = u"default"_s;
+-    ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
++    ui->iconButton->setIcon(ThemeUtils::renderCrispIconPixmap(APPLICATION->icons()->getIcon(InstIconKey),QSize(40,40),devicePixelRatioF()));
+ 
+     auto group_list = APPLICATION->instances()->getGroups();
+     auto groups = QSet<QString>(group_list.begin(), group_list.end());
+@@ -106,11 +123,12 @@ NewInstanceDialog::NewInstanceDialog(const QString& group, const QString& url,
+         new QDialogButtonBox(QDialogButtonBox::Help | QDialogButtonBox::Ok |
+                              QDialogButtonBox::Cancel);
+ 
+-    m_container = new PageContainer(this);
++    m_container = new PageContainer(this,QString(),this);
+     m_container->setSizePolicy(QSizePolicy::Policy::Preferred,
+                                QSizePolicy::Policy::Expanding);
+     m_container->layout()->setContentsMargins(0, 0, 0, 0);
+-    ui->verticalLayout->insertWidget(2, m_container);
++    ui->verticalLayout->addWidget(m_container);
++    m_buttons->setContentsMargins(0,14,20,16);
+ 
+     m_container->addButtons(m_buttons);
+ 
+@@ -129,6 +147,15 @@ NewInstanceDialog::NewInstanceDialog(const QString& group, const QString& url,
+             &NewInstanceDialog::reject);
+ 
+     auto* help_button = m_buttons->button(QDialogButtonBox::Help);
++    ok_button->setObjectName(u"settingsDone"_s);
++    help_button->setObjectName(u"settingsHelp"_s);
++    ok_button->setText(turkish ? u"Profil oluştur"_s : u"Create profile"_s);
++    ok_button->setStyleSheet(u"QPushButton {min-width:128px;min-height:36px;padding:0 12px;}"_s);
++    if (turkish)
++    {
++        cancel_button->setText(u"İptal"_s);
++        help_button->setText(u"Yardım"_s);
++    }
+     help_button->setDefault(false);
+     help_button->setAutoDefault(false);
+     connect(help_button, &QPushButton::clicked, m_container,
+@@ -142,8 +169,9 @@ NewInstanceDialog::NewInstanceDialog(const QString& group, const QString& url,
+ 
+     updateDialogState();
+ 
+-    restoreGeometry(QByteArray::fromBase64(
+-        APPLICATION->settings()->get(u"NewInstanceGeometry"_s).toByteArray()));
++    if (!restoreGeometry(QByteArray::fromBase64(
++        APPLICATION->settings()->get(u"NewInstanceGeometry"_s).toByteArray())) ||
++        (!isMaximized() && width()<900)) resize(992,700);
+ }
+ 
+ void NewInstanceDialog::reject()
+@@ -215,7 +243,7 @@ void NewInstanceDialog::setSuggestedPack(const QString& name, QString version,
+     if (!task)
+     {
+         InstIconKey = u"default"_s;
+-        ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
++        ui->iconButton->setIcon(ThemeUtils::renderCrispIconPixmap(APPLICATION->icons()->getIcon(InstIconKey),QSize(40,40),devicePixelRatioF()));
+         importIcon = false;
+     }
+ 
+@@ -240,7 +268,7 @@ void NewInstanceDialog::setSuggestedIcon(const QString& key)
+     const auto icon = APPLICATION->icons()->getIcon(key);
+     importIcon = false;
+ 
+-    ui->iconButton->setIcon(icon);
++    ui->iconButton->setIcon(ThemeUtils::renderCrispIconPixmap(icon,QSize(40,40),devicePixelRatioF()));
+ }
+ 
+ InstanceTask* NewInstanceDialog::extractTask()
+@@ -304,7 +332,7 @@ void NewInstanceDialog::on_iconButton_clicked()
+     if (dialog.result() == QDialog::Accepted)
+     {
+         InstIconKey = dialog.selectedIconKey;
+-        ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
++        ui->iconButton->setIcon(ThemeUtils::renderCrispIconPixmap(APPLICATION->icons()->getIcon(InstIconKey),QSize(40,40),devicePixelRatioF()));
+         importIcon = false;
+     }
+ }
+diff --git a/launcher/ui/dialogs/NewInstanceDialog.ui b/launcher/ui/dialogs/NewInstanceDialog.ui
+index 7249ec0aba1c5b67c5c99d83f5f0905e52b4de5d..c5595810bf953407abf0fb3941b2769f513b0e06 100644
+--- a/launcher/ui/dialogs/NewInstanceDialog.ui
++++ b/launcher/ui/dialogs/NewInstanceDialog.ui
+@@ -2,86 +2,28 @@
+ <ui version="4.0">
+  <class>NewInstanceDialog</class>
+  <widget class="QDialog" name="NewInstanceDialog">
+-  <property name="windowModality">
+-   <enum>Qt::ApplicationModal</enum>
+-  </property>
+-  <property name="geometry">
+-   <rect>
+-    <x>0</x>
+-    <y>0</y>
+-    <width>730</width>
+-    <height>127</height>
+-   </rect>
+-  </property>
+-  <property name="windowTitle">
+-   <string>New Instance</string>
+-  </property>
+-  <property name="modal">
+-   <bool>true</bool>
+-  </property>
++  <property name="windowModality"><enum>Qt::ApplicationModal</enum></property>
++  <property name="windowTitle"><string>New Instance</string></property>
++  <property name="modal"><bool>true</bool></property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+-   <item>
+-    <layout class="QGridLayout" name="gridLayout_2">
+-     <item row="1" column="2">
+-      <widget class="QComboBox" name="groupBox">
+-       <property name="editable">
+-        <bool>true</bool>
+-       </property>
+-      </widget>
+-     </item>
+-     <item row="1" column="1">
+-      <widget class="QLabel" name="groupLabel">
+-       <property name="text">
+-        <string>&amp;Group:</string>
+-       </property>
+-       <property name="buddy">
+-        <cstring>groupBox</cstring>
+-       </property>
+-      </widget>
+-     </item>
+-     <item row="0" column="2">
+-      <widget class="QLineEdit" name="instNameTextBox">
+-       <property name="maxLength">
+-        <number>128</number>
+-       </property>
+-      </widget>
+-     </item>
+-     <item row="0" column="1">
+-      <widget class="QLabel" name="nameLabel">
+-       <property name="text">
+-        <string>&amp;Name:</string>
+-       </property>
+-       <property name="buddy">
+-        <cstring>instNameTextBox</cstring>
+-       </property>
+-      </widget>
+-     </item>
+-     <item row="0" column="0" rowspan="2">
+-      <widget class="QToolButton" name="iconButton">
+-       <property name="iconSize">
+-        <size>
+-         <width>80</width>
+-         <height>80</height>
+-        </size>
+-       </property>
+-      </widget>
+-     </item>
+-    </layout>
+-   </item>
+-   <item>
+-    <widget class="Line" name="line">
+-     <property name="orientation">
+-      <enum>Qt::Horizontal</enum>
+-     </property>
+-    </widget>
+-   </item>
++   <property name="leftMargin"><number>0</number></property>
++<property name="topMargin"><number>0</number></property>
++<property name="rightMargin"><number>0</number></property>
++<property name="bottomMargin"><number>0</number></property>
+   </layout>
++  <widget class="QWidget" name="profileFields">
++   <layout class="QHBoxLayout" name="profileLayout" stretch="0,3,2">
++    <property name="leftMargin"><number>0</number></property>
++<property name="topMargin"><number>0</number></property>
++<property name="rightMargin"><number>0</number></property>
++<property name="bottomMargin"><number>0</number></property>
++    <property name="spacing"><number>14</number></property>
++    <item><widget class="QToolButton" name="iconButton"><property name="iconSize"><size><width>40</width><height>40</height></size></property></widget></item>
++    <item><layout class="QVBoxLayout" name="nameColumn"><property name="spacing"><number>6</number></property><item><widget class="QLabel" name="nameLabel"><property name="text"><string>Name</string></property></widget></item><item><widget class="QLineEdit" name="instNameTextBox"><property name="maxLength"><number>128</number></property></widget></item></layout></item>
++    <item><layout class="QVBoxLayout" name="groupColumn"><property name="spacing"><number>6</number></property><item><widget class="QLabel" name="groupLabel"><property name="text"><string>Group</string></property></widget></item><item><widget class="QComboBox" name="groupBox"><property name="editable"><bool>true</bool></property></widget></item></layout></item>
++   </layout>
++  </widget>
+  </widget>
+- <tabstops>
+-  <tabstop>iconButton</tabstop>
+-  <tabstop>instNameTextBox</tabstop>
+-  <tabstop>groupBox</tabstop>
+- </tabstops>
+  <resources/>
+  <connections/>
+-</ui>
++</ui>
+\ No newline at end of file
+diff --git a/launcher/ui/dialogs/NewsDialog.cpp b/launcher/ui/dialogs/NewsDialog.cpp
+index 357d201114e83927122c56ced4726570a252828a..d2ab3502e291be155313ee7b82633d4ed4f3e0dd 100644
+--- a/launcher/ui/dialogs/NewsDialog.cpp
++++ b/launcher/ui/dialogs/NewsDialog.cpp
+@@ -1,3 +1,4 @@
++#include "ui/LimeSheet.h"
+ #include "NewsDialog.h"
+ #include "ui_NewsDialog.h"
+ 
+@@ -10,6 +11,7 @@ NewsDialog::NewsDialog(const QList<NewsEntry>& entries, QWidget* parent)
+     : QDialog(parent), ui(new Ui::NewsDialog())
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+ 
+     for (const auto& entry : entries)
+     {
+diff --git a/launcher/ui/dialogs/OfflineLoginDialog.cpp b/launcher/ui/dialogs/OfflineLoginDialog.cpp
+index 9bf23a388a02eb5f3aa9168f9431e9dedef67b9a..7e6de35b9c1d153f86122255f94388c11936cc0f 100644
+--- a/launcher/ui/dialogs/OfflineLoginDialog.cpp
++++ b/launcher/ui/dialogs/OfflineLoginDialog.cpp
+@@ -1,4 +1,10 @@
+ #include "OfflineLoginDialog.h"
++#include "ui/LimeSettings.h"
++#include <QMouseEvent>
++#include <QGraphicsDropShadowEffect>
++#include <QTimer>
++#include <QMenu>
++#include <QWidgetAction>
+ #include "ui_OfflineLoginDialog.h"
+ 
+ #include "minecraft/auth/AccountTask.h"
+@@ -17,6 +23,73 @@ OfflineLoginDialog::OfflineLoginDialog(QWidget* parent)
+     : QDialog(parent), ui(new Ui::OfflineLoginDialog)
+ {
+     ui->setupUi(this);
++    const bool turkish=Lime::turkishUi();
++    setWindowFlags(Qt::Dialog|Qt::FramelessWindowHint|Qt::NoDropShadowWindowHint);
++    setAttribute(Qt::WA_TranslucentBackground);
++    setWindowTitle(turkish ? u"Çevrimdışı hesap ekle"_s : tr("Add offline account"));
++    m_panel=new QWidget(this);
++    m_panel->setObjectName(u"spotlight"_s);
++    m_panel->setAttribute(Qt::WA_StyledBackground,true);
++    m_panel->setLayout(ui->verticalLayout);
++    auto* stage=new QVBoxLayout(this);
++    stage->setContentsMargins(0,0,0,0);
++    stage->addWidget(m_panel,0,Qt::AlignCenter);
++    auto* shadow=new QGraphicsDropShadowEffect(m_panel);
++    shadow->setBlurRadius(38);
++    shadow->setOffset(0,10);
++    shadow->setColor(QColor(0,0,0,128));
++    m_panel->setGraphicsEffect(shadow);
++    auto* row=new QHBoxLayout();
++    row->setSpacing(9);
++    ui->verticalLayout->setContentsMargins(19,13,13,13);
++    ui->verticalLayout->setSpacing(6);
++    ui->verticalLayout->removeWidget(ui->userTextBox);
++    ui->verticalLayout->removeWidget(ui->ignoreUsernameGuidelines);
++    ui->verticalLayout->removeWidget(ui->buttonBox);
++    ui->verticalLayout->insertLayout(0,row);
++    auto* mark=new QLabel(m_panel);
++    mark->setPixmap(Lime::glyph(u"M5 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M2 21V19Q2 15 9 15Q13 15 14 16M19 11V19M15 15H23"_s).pixmap(28,28));
++    row->addWidget(mark);
++    row->addWidget(ui->userTextBox,1);
++    ui->userTextBox->setPlaceholderText(turkish ? u"Çevrimdışı hesap adı"_s : tr("Offline username"));
++    ui->userTextBox->setAccessibleName(ui->userTextBox->placeholderText());
++    auto* options=new QToolButton(m_panel);
++    options->setText(u"•••"_s);
++    options->setFixedSize(34,34);
++    options->setPopupMode(QToolButton::InstantPopup);
++    options->setToolTip(turkish ? u"İsim kuralları"_s : tr("Name options"));
++    options->setCursor(Qt::PointingHandCursor);
++    auto* menu=new QMenu(options);
++    auto* item=new QWidgetAction(menu);
++    item->setDefaultWidget(ui->ignoreUsernameGuidelines);
++    if (turkish) ui->ignoreUsernameGuidelines->setText(u"Kullanıcı adı kurallarını yok say"_s);
++    menu->addAction(item);
++    options->setMenu(menu);
++    row->addWidget(options);
++    auto* enter=ui->buttonBox->button(QDialogButtonBox::Ok);
++    enter->setText(QString());
++    enter->setToolTip(turkish ? u"Ekle ve seç (Enter)"_s : tr("Add and select (Enter)"));
++    enter->setAccessibleName(enter->toolTip());
++    enter->setIcon(Lime::glyph(u"M20 5V14H4M10 8L4 14L10 20"_s,u"#152013"_s));
++    enter->setIconSize(QSize(22,22));
++    enter->setDefault(true);
++    enter->setCursor(Qt::PointingHandCursor);
++    ui->buttonBox->button(QDialogButtonBox::Cancel)->hide();
++    row->addWidget(ui->buttonBox);
++    ui->label->setWordWrap(true);
++    ui->label->clear();
++    ui->label->hide();
++    m_panel->setStyleSheet(uR"(
++        QWidget#spotlight {background:#2d2d33;border:1px solid #595961;border-radius:21px;}
++        QLineEdit#userTextBox {background:transparent;color:#f7f7fa;font-size:22px;font-weight:450;border:none;min-height:44px;padding:0 5px;selection-background-color:#436638;}
++        QToolButton {background:transparent;color:#bdbdc8;border:0;border-radius:10px;}
++        QToolButton:hover {background:#45454d;}
++        QToolButton::menu-indicator {image:none;}
++        QDialogButtonBox QPushButton {min-width:39px;max-width:39px;min-height:39px;max-height:39px;padding:0;background:#8bea56;border:none;border-radius:12px;}
++        QDialogButtonBox QPushButton:hover {background:#a4fa78;}
++        QDialogButtonBox QPushButton:disabled {background:#484850;}
++        QLabel {color:#c4c4cf;}
++    )"_s);
+     ui->progressBar->setVisible(false);
+     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
+     ui->userTextBox->setFocus();
+@@ -29,6 +102,28 @@ OfflineLoginDialog::OfflineLoginDialog(QWidget* parent)
+     regex = QRegularExpression(u"^[a-zA-Z0-9_]{2,16}$"_s);
+ }
+ 
++void OfflineLoginDialog::showEvent(QShowEvent* ev)
++{
++    QDialog::showEvent(ev);
++    if (auto* host=parentWidget() ? parentWidget()->window() : nullptr)
++        setGeometry(QRect(host->mapToGlobal(QPoint()),host->size()));
++    m_panel->setFixedWidth(qMin(552,qMax(350,width()-48)));
++    ui->userTextBox->setFocus(Qt::OtherFocusReason);
++}
++
++void OfflineLoginDialog::paintEvent(QPaintEvent*)
++{
++    QPainter p(this);
++    p.fillRect(rect(),QColor(8,8,13,126));
++}
++
++void OfflineLoginDialog::mousePressEvent(QMouseEvent* ev)
++{
++    if (!m_panel->geometry().contains(ev->position().toPoint()) && ui->userTextBox->isEnabled())
++        reject();
++    else QDialog::mousePressEvent(ev);
++}
++
+ OfflineLoginDialog::~OfflineLoginDialog()
+ {
+     delete ui;
+@@ -37,6 +132,7 @@ OfflineLoginDialog::~OfflineLoginDialog()
+ // Stage 1: User interaction
+ void OfflineLoginDialog::accept()
+ {
++    if (!ui->buttonBox->button(QDialogButtonBox::Ok)->isEnabled() || !ui->userTextBox->isEnabled()) return;
+     setUserInputsEnabled(false);
+     ui->progressBar->setVisible(true);
+ 
+@@ -102,6 +198,7 @@ void OfflineLoginDialog::onTaskFailed(const QString& reason)
+         }
+     }
+     ui->label->setText(processed);
++    ui->label->show();
+ 
+     // Re-enable user-interaction
+     setUserInputsEnabled(true);
+@@ -129,7 +226,7 @@ MinecraftAccountPtr OfflineLoginDialog::newAccount(QWidget* parent,
+                                                    const QString& message)
+ {
+     OfflineLoginDialog dialog(parent);
+-    dialog.ui->label->setText(message);
++    dialog.ui->userTextBox->setToolTip(message);
+     if (dialog.exec() == QDialog::Accepted)
+     {
+         return dialog.m_account;
+diff --git a/launcher/ui/dialogs/OfflineLoginDialog.h b/launcher/ui/dialogs/OfflineLoginDialog.h
+index 51fc9c2fa999fca6878ec51d855e730fff1979a0..edc4a41b271895ae31e7669ca28c26317f2efcc2 100644
+--- a/launcher/ui/dialogs/OfflineLoginDialog.h
++++ b/launcher/ui/dialogs/OfflineLoginDialog.h
+@@ -28,6 +28,11 @@ private:
+ 
+     void setUserInputsEnabled(bool enable);
+ 
++protected:
++    void showEvent(QShowEvent*) override;
++    void paintEvent(QPaintEvent*) override;
++    void mousePressEvent(QMouseEvent*) override;
++
+ protected Q_SLOTS:
+     void accept();
+ 
+@@ -41,6 +46,7 @@ protected Q_SLOTS:
+ 
+ private:
+     Ui::OfflineLoginDialog* ui;
++    QWidget* m_panel=nullptr;
+     MinecraftAccountPtr m_account;
+     QPointer<Task> m_loginTask;
+     QRegularExpression regex;
+diff --git a/launcher/ui/dialogs/ProfileSelectDialog.cpp b/launcher/ui/dialogs/ProfileSelectDialog.cpp
+index ead0bae7cfc0cc3867d0cb42ea250acde7d0544a..6fe632a9bd6792d4d7a31131d5c3c2d94b0256ab 100644
+--- a/launcher/ui/dialogs/ProfileSelectDialog.cpp
++++ b/launcher/ui/dialogs/ProfileSelectDialog.cpp
+@@ -13,6 +13,7 @@
+  * limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "ProfileSelectDialog.h"
+ #include "ui_ProfileSelectDialog.h"
+ 
+@@ -30,6 +31,7 @@ ProfileSelectDialog::ProfileSelectDialog(const QString& message, Flags flags,
+     : QDialog(parent), ui(new Ui::ProfileSelectDialog)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+ 
+     m_accounts = APPLICATION->accounts();
+     auto* view = ui->listView;
+diff --git a/launcher/ui/dialogs/SkinUploadDialog.cpp b/launcher/ui/dialogs/SkinUploadDialog.cpp
+index e380a64f22e913330831eea8b1ad393bba10e79e..ebf759fd6439339b2de1bb61e98845696e66324e 100644
+--- a/launcher/ui/dialogs/SkinUploadDialog.cpp
++++ b/launcher/ui/dialogs/SkinUploadDialog.cpp
+@@ -33,6 +33,7 @@
+  *      limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include <QFileInfo>
+ #include <QFileDialog>
+ #include <QFile>
+@@ -170,6 +171,7 @@ SkinUploadDialog::SkinUploadDialog(MinecraftAccountPtr account, QWidget* parent)
+     : QDialog(parent), m_acct(account), ui(new Ui::SkinUploadDialog)
+ {
+     ui->setupUi(this);
++    Lime::dialogHeader(this);
+ 
+     // FIXME: add a model for this, download/refresh the capes on demand
+     const auto& account_data = *account->accountData();
+diff --git a/launcher/ui/dialogs/UntrustedModsDialog.cpp b/launcher/ui/dialogs/UntrustedModsDialog.cpp
+index b06d2650e6b8ffd21c3325b5ee9e52c47a211bd5..63a6bbf3372f66fd7a9d35b01d91110aaa648968 100644
+--- a/launcher/ui/dialogs/UntrustedModsDialog.cpp
++++ b/launcher/ui/dialogs/UntrustedModsDialog.cpp
+@@ -15,6 +15,7 @@
+  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ 
++#include "ui/LimeSheet.h"
+ #include "UntrustedModsDialog.h"
+ #include "ui_UntrustedModsDialog.h"
+ 
+@@ -34,6 +35,7 @@ UntrustedModsDialog::UntrustedModsDialog(const QStringList& paths,
+     : QDialog(parent), m_ui(new Ui::UntrustedModsDialog)
+ {
+     m_ui->setupUi(this);
++    Lime::dialogHeader(this);
+     m_ui->modList->addItems(paths);
+ 
+     auto* ok_button = m_ui->buttonBox->button(QDialogButtonBox::Ok);
+diff --git a/launcher/ui/dialogs/VersionSelectDialog.cpp b/launcher/ui/dialogs/VersionSelectDialog.cpp
+index 744270aebdf66594c1a0834320759a02218be6c4..5fca5b555da11610fbc717a59a0c90112a6c7dbd 100644
+--- a/launcher/ui/dialogs/VersionSelectDialog.cpp
++++ b/launcher/ui/dialogs/VersionSelectDialog.cpp
+@@ -13,6 +13,8 @@
+  * limitations under the License.
+  */
+ 
++#include "ui/LimeSheet.h"
++#include "ui/LimeVersions.h"
+ #include "VersionSelectDialog.h"
+ 
+ #include <QCloseEvent>
+@@ -65,6 +67,9 @@ VersionSelectDialog::VersionSelectDialog(BaseVersionList* vlist,
+ 
+     setWindowModality(Qt::WindowModal);
+     setWindowTitle(title);
++    if(m_cancelable) Lime::dialogHeader(this);
++    Lime::styleVersions(m_versionWidget);
++    resize(680,530);
+ 
+     m_vlist = vlist;
+ 
+diff --git a/launcher/ui/instanceview/InstanceDelegate.cpp b/launcher/ui/instanceview/InstanceDelegate.cpp
+index b85c617f46854d3c3e57fdeadff3ac241176e299..7a61dc4414626f0640930ef7555cd5c80051cd18 100644
+--- a/launcher/ui/instanceview/InstanceDelegate.cpp
++++ b/launcher/ui/instanceview/InstanceDelegate.cpp
+@@ -71,12 +71,12 @@ using namespace Qt::StringLiterals;
+ 
+ namespace
+ {
+-constexpr int k_instance_card_width = 104;
+-constexpr int k_instance_card_icon_size = 48;
++constexpr int k_instance_card_width = 126;
++constexpr int k_instance_card_icon_size = 60;
+ constexpr int k_instance_card_top_pad = 8;
+-constexpr int k_instance_card_icon_text_gap = 5;
++constexpr int k_instance_card_icon_text_gap = 11;
+ constexpr int k_instance_card_h_pad = 6;
+-constexpr int k_instance_card_bottom_pad = 6;
++constexpr int k_instance_card_bottom_pad = 10;
+ 
+ // Origin: Qt
+ void instanceCardTextLayout(QTextLayout& layout, int linewidth, qreal& height,
+@@ -410,8 +410,15 @@ void ListViewDelegate::paint(QPainter* painter,
+     }
+ 
+     // Draw full-tile rounded card background, hover, selection, and focus ring
+-    drawInstanceCardBackground(painter, opt, color_group, card_accent,
+-                               high_contrast);
++    if (high_contrast)
++        drawInstanceCardBackground(painter,opt,color_group,card_accent,true);
++    else if (opt.state.testFlag(QStyle::State_MouseOver))
++    {
++        painter->setRenderHint(QPainter::Antialiasing);
++        painter->setPen(Qt::NoPen);
++        painter->setBrush(QColor(255,255,255,14));
++        painter->drawRoundedRect(opt.rect.adjusted(1,1,-1,-1),14,14);
++    }
+ 
+     const QIcon::Mode icon_mode =
+         opt.state.testFlag(QStyle::State_Enabled) ? QIcon::Normal
+@@ -474,6 +481,17 @@ void ListViewDelegate::paint(QPainter* painter,
+     const QRect layout_rect = QStyle::alignedRect(
+         opt.direction, opt.displayAlignment,
+         QSize(text_rect.width(), qCeil(height)), text_rect);
++    if (!high_contrast && opt.state.testFlag(QStyle::State_Selected))
++    {
++        const int w = qMin(opt.rect.width()-2,qCeil(width)+18);
++        QRect badge(0,0,w,qCeil(height)+6);
++        badge.moveCenter(layout_rect.center());
++        painter->setRenderHint(QPainter::Antialiasing);
++        painter->setPen(Qt::NoPen);
++        painter->setBrush(QColor(132,232,73));
++        painter->drawRoundedRect(badge,7,7);
++        painter->setPen(QColor(18,28,12));
++    }
+     const QPointF position = layout_rect.topLeft();
+     const int line_count = text_layout.lineCount();
+     for (int i = 0; i < line_count; ++i)
+diff --git a/launcher/ui/instanceview/InstanceView.cpp b/launcher/ui/instanceview/InstanceView.cpp
+index 2e0fa537839e2f8e8b7ea2c0b2922702b10d99f7..8bc4417c30401e22f9cd98f4c68ba57532781506 100644
+--- a/launcher/ui/instanceview/InstanceView.cpp
++++ b/launcher/ui/instanceview/InstanceView.cpp
+@@ -60,6 +60,7 @@
+ 
+ #include <Application.h>
+ #include <InstanceList.h>
++#include <settings/SettingsObject.h>
+ 
+ using namespace Qt::StringLiterals;
+ 
+@@ -253,16 +254,8 @@ void InstanceView::updateGeometries()
+         new_groups.push_back(std::move(group));
+     }
+ 
+-    const bool hide_single_ungrouped =
+-        new_groups.size() == 1 && new_groups[0]->text.isEmpty();
+     for (auto& group : new_groups)
+-    {
+-        group->m_show_header = !hide_single_ungrouped;
+-        if (!group->m_show_header)
+-        {
+-            group->collapsed = false;
+-        }
+-    }
++        group->m_show_header = true;
+ 
+     m_pressedCategory = nullptr;
+     m_groups = std::move(new_groups);
+@@ -658,6 +651,12 @@ void InstanceView::clearHoverState()
+     }
+ }
+ 
++void InstanceView::setBackdrop(const QPixmap& pixmap)
++{
++    m_backdrop = pixmap;
++    viewport()->update();
++}
++
+ void InstanceView::paintEvent(QPaintEvent* event)
+ {
+     executeDelayedItemsLayout();
+@@ -665,6 +664,19 @@ void InstanceView::paintEvent(QPaintEvent* event)
+     const QRect paint_rect = event->rect();
+ 
+     QPainter painter(this->viewport());
++    if (!m_backdrop.isNull())
++    {
++        const QSize box = viewport()->size();
++        const QSize target = m_backdrop.size().scaled(box*0.96,Qt::KeepAspectRatio);
++        const QString anchor = APPLICATION->settings()->get(u"CatPosition"_s).toString().toLower();
++        const int x = anchor.contains(u"left"_s) ? 0 : box.width()-target.width();
++        const int y = anchor.contains(u"bottom"_s) ? box.height()-target.height() : 0;
++        painter.save();
++        painter.setOpacity(0.048);
++        painter.setRenderHint(QPainter::SmoothPixmapTransform);
++        painter.drawPixmap(QRect(QPoint(x,y),target),m_backdrop);
++        painter.restore();
++    }
+ 
+     QStyleOptionViewItem option;
+     initViewItemOption(&option);
+diff --git a/launcher/ui/instanceview/InstanceView.h b/launcher/ui/instanceview/InstanceView.h
+index 05e552295e6cd57e476a4167c0847ed41a84d323..3a3d449a991cb9204e8e68077f40361b0ceba31c 100644
+--- a/launcher/ui/instanceview/InstanceView.h
++++ b/launcher/ui/instanceview/InstanceView.h
+@@ -102,6 +102,7 @@ public:
+     virtual QRegion visualRegionForSelection(
+         const QItemSelection& selection) const override;
+ 
++    void setBackdrop(const QPixmap& pixmap);
+     int spacing() const
+     {
+         return m_spacing;
+@@ -159,7 +160,8 @@ private:
+     int m_bottomMargin = 8;
+     int m_categoryMargin = 8;
+     int m_spacing = 6;
+-    int m_itemWidth = 104;
++    QPixmap m_backdrop;
++    int m_itemWidth = 126;
+     int m_currentItemsPerRow = -1;
+     int m_currentCursorColumn = -1;
+     mutable QCache<int, QRect> geometryCache;
+diff --git a/launcher/ui/instanceview/VisualGroup.cpp b/launcher/ui/instanceview/VisualGroup.cpp
+index 4d1edcd9476ff01ff8bc20a2e8f1cdff44e6cb8a..97e6ad190e311febbc8943a77fc7876891f38870 100644
+--- a/launcher/ui/instanceview/VisualGroup.cpp
++++ b/launcher/ui/instanceview/VisualGroup.cpp
+@@ -34,6 +34,8 @@
+  */
+ 
+ #include "VisualGroup.h"
++#include <Application.h>
++#include <settings/SettingsObject.h>
+ #include "Logging.h"
+ 
+ #include <QApplication>
+@@ -68,6 +70,8 @@ QString displayGroupTitle(const QString& title)
+ {
+     if (title.isEmpty())
+     {
++        if (APPLICATION->settings()->get(u"Language"_s).toString().startsWith(u"tr"_s))
++            return u"Gruplanmamış"_s;
+         return QCoreApplication::translate("VisualGroup", "Ungrouped");
+     }
+     return title;
+diff --git a/launcher/ui/pagedialog/PageDialog.cpp b/launcher/ui/pagedialog/PageDialog.cpp
+index cfebadba75cb55093e83481d7f52268438c6f7be..1c1475120c0f872eb190b92f0cdc95ead1c0d513 100644
+--- a/launcher/ui/pagedialog/PageDialog.cpp
++++ b/launcher/ui/pagedialog/PageDialog.cpp
+@@ -14,6 +14,8 @@
+  */
+ 
+ #include "PageDialog.h"
++#include "ui/LimeSettings.h"
++#include <QFile>
+ #include "Logging.h"
+ 
+ #include <QDialogButtonBox>
+@@ -36,19 +38,33 @@ PageDialog::PageDialog(BasePageProvider* provider, const QString& id,
+                        QWidget* parent)
+     : QDialog(parent)
+ {
+-    setWindowTitle(provider->dialogTitle());
++    setObjectName(u"limeSettings"_s);
++    setWindowTitle(Lime::turkishUi() ? u"Ayarlar · PolyMC"_s : provider->dialogTitle());
++    QFile theme(u":/backgrounds/lime-settings.qss"_s);
++    if (theme.open(QIODevice::ReadOnly)) setStyleSheet(QString::fromUtf8(theme.readAll()));
+     m_container = new PageContainer(provider, id, this);
+ 
+     QVBoxLayout* main_layout = new QVBoxLayout;
+     main_layout->addWidget(m_container);
+     main_layout->setSpacing(0);
+-    main_layout->setContentsMargins(0, 0, 0, 0);
++    main_layout->setContentsMargins(1, 1, 1, 1);
+     setLayout(main_layout);
+ 
+     QDialogButtonBox* buttons =
+         new QDialogButtonBox(QDialogButtonBox::Help | QDialogButtonBox::Close);
+     buttons->button(QDialogButtonBox::Close)->setDefault(true);
+-    buttons->setContentsMargins(6, 0, 6, 0);
++    buttons->setContentsMargins(0, 8, 23, 16);
++    auto* done=buttons->button(QDialogButtonBox::Close);
++    auto* help=buttons->button(QDialogButtonBox::Help);
++    done->setObjectName(u"settingsDone"_s);
++    help->setObjectName(u"settingsHelp"_s);
++    done->setCursor(Qt::PointingHandCursor);
++    help->setCursor(Qt::PointingHandCursor);
++    if (Lime::turkishUi())
++    {
++        done->setText(u"Tamam"_s);
++        help->setText(u"Yardım"_s);
++    }
+     m_container->addButtons(buttons);
+ 
+     connect(buttons->button(QDialogButtonBox::Close), &QPushButton::clicked,
+@@ -56,8 +72,12 @@ PageDialog::PageDialog(BasePageProvider* provider, const QString& id,
+     connect(buttons->button(QDialogButtonBox::Help), &QPushButton::clicked,
+             m_container, &PageContainer::help);
+ 
+-    restoreGeometry(QByteArray::fromBase64(
+-        APPLICATION->settings()->get(u"PagedGeometry"_s).toByteArray()));
++    setMinimumSize(740,500);
++    const auto geometry=APPLICATION->settings()->get(u"PagedGeometry"_s).toByteArray();
++    if (geometry.isEmpty() || !restoreGeometry(QByteArray::fromBase64(geometry)))
++        resize(966,648);
++    else if (width()<820 && height()>820 && !isMaximized())
++        resize(966,648);
+ }
+ 
+ void PageDialog::keyPressEvent(QKeyEvent* event)
+diff --git a/launcher/ui/pages/global/LauncherPage.h b/launcher/ui/pages/global/LauncherPage.h
+index c6025ea938c624ce5ea9fe108916f7ded8a18746..88b233599575db650c7ee873399f28c0b41c6179 100644
+--- a/launcher/ui/pages/global/LauncherPage.h
++++ b/launcher/ui/pages/global/LauncherPage.h
+@@ -42,6 +42,8 @@
+ 
+ #include "ui/pages/BasePage.h"
+ #include "ui/ColorCache.h"
++#include "Application.h"
++#include "settings/SettingsObject.h"
+ 
+ class SettingsObject;
+ 
+@@ -60,6 +62,8 @@ public:
+ 
+     QString displayName() const override
+     {
++        if (APPLICATION->settings()->get(QStringLiteral("Language")).toString().startsWith(QStringLiteral("tr")))
++            return QStringLiteral("Başlatıcı");
+         return tr("Launcher");
+     }
+     QIcon icon() const override;
+diff --git a/launcher/ui/pages/modplatform/ImportPage.cpp b/launcher/ui/pages/modplatform/ImportPage.cpp
+index 8b12055ba2d6ebbe9f2ce03186594e265bdec2d5..4dcd9f71efea767190ab494d0d1f5adbe6b1729c 100644
+--- a/launcher/ui/pages/modplatform/ImportPage.cpp
++++ b/launcher/ui/pages/modplatform/ImportPage.cpp
+@@ -35,6 +35,7 @@
+  */
+ 
+ #include "ImportPage.h"
++#include "ui/LimeSettings.h"
+ #include "ui_ImportPage.h"
+ 
+ #include <QFileDialog>
+@@ -83,6 +84,22 @@ ImportPage::ImportPage(NewInstanceDialog* dialog, QWidget* parent)
+     : QWidget(parent), ui(new Ui::ImportPage), dialog(dialog)
+ {
+     ui->setupUi(this);
++    ui->gridLayout->setContentsMargins(0,8,0,0);
++    ui->gridLayout->setVerticalSpacing(15);
++    ui->verticalLayout->setSpacing(10);
++    for (auto* label:findChildren<QLabel*>())
++        label->setAlignment(Qt::AlignLeft|Qt::AlignVCenter);
++    if (Lime::turkishUi())
++    {
++        ui->modpackLabel->setText(u"Dosya veya indirme bağlantısı"_s);
++        ui->modpackEdit->setPlaceholderText(u"Dosya yolunu veya bağlantıyı yapıştır"_s);
++        ui->modpackBtn->setText(u"Dosya seç"_s);
++        ui->label->setText(u"Desteklenen biçimler"_s);
++        ui->label_2->setText(u"PolyMC ve MultiMC profilleri  ·  ZIP"_s);
++        ui->label_3->setText(u"Modrinth paketleri  ·  ZIP, MRPACK"_s);
++        ui->label_4->setText(u"Technic paketleri  ·  ZIP"_s);
++        ui->label_5->setText(u"CurseForge paketleri  ·  ZIP"_s);
++    }
+     ui->modpackEdit->setValidator(new UrlValidator(ui->modpackEdit));
+     connect(ui->modpackEdit, &QLineEdit::textChanged, this,
+             &ImportPage::updateState);
+diff --git a/launcher/ui/pages/modplatform/VanillaPage.cpp b/launcher/ui/pages/modplatform/VanillaPage.cpp
+index 38a86c936457a53d31949c4a5c9493650bb5ec0a..32073e4fe704cf484d140694a560ab099f6bb066 100644
+--- a/launcher/ui/pages/modplatform/VanillaPage.cpp
++++ b/launcher/ui/pages/modplatform/VanillaPage.cpp
+@@ -34,6 +34,9 @@
+  */
+ 
+ #include "VanillaPage.h"
++#include "ui/LimeVersions.h"
++#include <QWidgetAction>
++#include <QMenu>
+ #include "ui_VanillaPage.h"
+ 
+ #include <QButtonGroup>
+@@ -65,7 +68,50 @@ VanillaPage::VanillaPage(NewInstanceDialog* dialog, QWidget* parent)
+     : QWidget(parent), dialog(dialog), ui(new Ui::VanillaPage)
+ {
+     ui->setupUi(this);
+-    ui->tabWidget->tabBar()->hide();
++    const bool trUi=Lime::turkishUi();
++    ui->loaderPanel->hide();
++    ui->searchEdit->addAction(Lime::glyph(u"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M15 15L21 21"_s,u"#a7a7b4"_s),QLineEdit::LeadingPosition);
++    ui->searchEdit->setPlaceholderText(trUi ? u"Minecraft sürümü ara…"_s : u"Search Minecraft versions…"_s);
++    ui->filterButton->setIcon(Lime::glyph(u"M3 5H21M6 12H18M10 19H14"_s,u"#dcdce2"_s));
++    ui->filterButton->setCursor(Qt::PointingHandCursor);
++    auto* menu=new QMenu(ui->filterButton);
++    menu->setObjectName(u"versionFilters"_s);
++    auto* options=new QWidgetAction(menu);
++    options->setDefaultWidget(ui->filterOptions);
++    menu->addAction(options);
++    ui->filterButton->setMenu(menu);
++    ui->filterOptions->setMinimumWidth(209);
++    if (trUi)
++    {
++        ui->noneFilter->setText(u"Yok"_s);
++        ui->loaderLabel->setText(u"Mod yükleyici"_s);
++        ui->releaseFilter->setText(u"Kararlı sürümler"_s);
++        ui->snapshotFilter->setText(u"Önizlemeler"_s);
++        ui->oldSnapshotFilter->setText(u"Eski önizlemeler"_s);
++        ui->betaFilter->setText(u"Beta"_s);
++        ui->alphaFilter->setText(u"Alfa"_s);
++        ui->experimentsFilter->setText(u"Deneysel"_s);
++    }
++    for (auto* b:ui->loaderBtnGroup->buttons())
++    {
++        b->setCursor(Qt::PointingHandCursor);
++        b->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
++        if (auto* button=qobject_cast<QPushButton*>(b)) button->setAutoDefault(false);
++    }
++    for(auto* b:{ui->refreshBtn,ui->loaderRefreshBtn})
++    {
++        b->setText(QString());
++        b->setAutoDefault(false);
++        b->setIcon(Lime::glyph(u"M20 10A8 8 0 1 0 19 16M20 4V10H14"_s,u"#e4e4eb"_s));
++        b->setCursor(Qt::PointingHandCursor);
++        b->setFixedSize(38,38);
++        b->setToolTip(trUi ? u"Listeyi yenile"_s : tr("Refresh"));
++        b->setAccessibleName(b->toolTip());
++    }
++    Lime::styleVersions(ui->versionList);
++    Lime::styleVersions(ui->loaderVersionList);
++    ui->versionList->setEmptyString(trUi ? u"Eşleşen sürüm yok."_s : u"No matching versions."_s);
++    ui->versionList->setEmptyMode(VersionListView::String);
+     connect(ui->versionList, &VersionSelectWidget::selectedVersionChanged, this,
+             &VanillaPage::setSelectedVersion);
+     filterChanged();
+@@ -152,6 +198,11 @@ void VanillaPage::filterChanged()
+     {
+         filters << u"(experiment)"_s;
+     }
++    const bool trUi=Lime::turkishUi();
++    const auto count=filters.size();
++    ui->filterButton->setText(count==1 && ui->releaseFilter->isChecked()
++        ? (trUi ? u"Kararlı"_s : u"Releases"_s)
++        : (trUi ? u"Filtreler · %1"_s : u"Filters · %1"_s).arg(count));
+     const QString regexp = filters.join(u'|');
+     ui->versionList->setRegexpFilter(BaseVersionList::TypeRole, regexp);
+ }
+@@ -164,10 +215,16 @@ void VanillaPage::onLoaderFilterToggled(QAbstractButton* /*button*/,
+         return;
+     }
+     loaderFilterChanged();
++    suggestCurrent();
+ }
+ 
+ void VanillaPage::loaderFilterChanged()
+ {
++    const bool vanilla=ui->noneFilter->isChecked();
++    ui->loaderPanel->setVisible(!vanilla);
++    if(!vanilla && ui->loaderBtnGroup->checkedButton())
++        ui->loaderTitle->setText(ui->loaderBtnGroup->checkedButton()->text()+
++            (Lime::turkishUi() ? u" sürümü"_s : u" version"_s));
+     if (!m_selectedVersion)
+     {
+         ui->loaderVersionList->setExactFilter(
+@@ -291,17 +348,22 @@ void VanillaPage::suggestCurrent()
+     }
+ 
+     // There isn't a selected version if the version list is empty
+-    if (ui->loaderVersionList->selectedVersion() == nullptr)
++    if (ui->noneFilter->isChecked())
+     {
+         dialog->setSuggestedPack(m_selectedVersion->descriptor(),
+                                  new VanillaCreationTask(m_selectedVersion));
+     }
++    else if (!ui->loaderVersionList->selectedVersion())
++    {
++        dialog->setSuggestedPack(m_selectedVersion->descriptor());
++        return;
++    }
+     else
+     {
+         dialog->setSuggestedPack(
+             m_selectedVersion->descriptor(),
+             new VanillaCreationTask(m_selectedVersion, m_selectedLoader,
+-                                    m_selectedLoaderVersion));
++                                    ui->loaderVersionList->selectedVersion()));
+     }
+     dialog->setSuggestedIcon(u"default"_s);
+ }
+diff --git a/launcher/ui/pages/modplatform/VanillaPage.ui b/launcher/ui/pages/modplatform/VanillaPage.ui
+index eca5ffb7227c6539bd2e04a24484c93343fa7f17..6043946beb956352d26da53d21a74e18539331f3 100644
+--- a/launcher/ui/pages/modplatform/VanillaPage.ui
++++ b/launcher/ui/pages/modplatform/VanillaPage.ui
+@@ -2,284 +2,73 @@
+ <ui version="4.0">
+  <class>VanillaPage</class>
+  <widget class="QWidget" name="VanillaPage">
+-  <property name="geometry">
+-   <rect>
+-    <x>0</x>
+-    <y>0</y>
+-    <width>815</width>
+-    <height>607</height>
+-   </rect>
+-  </property>
+-  <layout class="QVBoxLayout" name="verticalLayout_5">
+-   <property name="leftMargin">
+-    <number>0</number>
+-   </property>
+-   <property name="topMargin">
+-    <number>0</number>
+-   </property>
+-   <property name="rightMargin">
+-    <number>0</number>
+-   </property>
+-   <property name="bottomMargin">
+-    <number>0</number>
+-   </property>
+-   <item>
+-    <widget class="QTabWidget" name="tabWidget">
+-     <property name="currentIndex">
+-      <number>0</number>
+-     </property>
+-     <widget class="QWidget" name="tab">
+-      <attribute name="title">
+-       <string notr="true"/>
+-      </attribute>
+-      <layout class="QGridLayout" name="gridLayout_2">
+-       <item row="5" column="0">
+-        <layout class="QHBoxLayout" name="loaderLayout">
+-         <item>
+-          <widget class="VersionSelectWidget" name="loaderVersionList" native="true">
+-           <property name="sizePolicy">
+-            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+-             <horstretch>0</horstretch>
+-             <verstretch>0</verstretch>
+-            </sizepolicy>
+-           </property>
+-          </widget>
+-         </item>
+-         <item>
+-          <layout class="QVBoxLayout" name="verticalLayout_2">
+-           <item>
+-            <widget class="QLabel" name="loaderLabel">
+-             <property name="text">
+-              <string>Mod Loader</string>
+-             </property>
+-             <property name="alignment">
+-              <set>Qt::AlignmentFlag::AlignCenter</set>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QRadioButton" name="noneFilter">
+-             <property name="text">
+-              <string>None</string>
+-             </property>
+-             <property name="checked">
+-              <bool>true</bool>
+-             </property>
+-             <attribute name="buttonGroup">
+-              <string notr="true">loaderBtnGroup</string>
+-             </attribute>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QRadioButton" name="forgeFilter">
+-             <property name="text">
+-              <string>Forge</string>
+-             </property>
+-             <attribute name="buttonGroup">
+-              <string notr="true">loaderBtnGroup</string>
+-             </attribute>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QRadioButton" name="neoForgeFilter">
+-             <property name="text">
+-              <string>NeoForge</string>
+-             </property>
+-             <attribute name="buttonGroup">
+-              <string notr="true">loaderBtnGroup</string>
+-             </attribute>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QRadioButton" name="fabricFilter">
+-             <property name="text">
+-              <string>Fabric</string>
+-             </property>
+-             <attribute name="buttonGroup">
+-              <string notr="true">loaderBtnGroup</string>
+-             </attribute>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QRadioButton" name="quiltFilter">
+-             <property name="text">
+-              <string>Quilt</string>
+-             </property>
+-             <attribute name="buttonGroup">
+-              <string notr="true">loaderBtnGroup</string>
+-             </attribute>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QRadioButton" name="liteLoaderFilter">
+-             <property name="text">
+-              <string>LiteLoader</string>
+-             </property>
+-             <attribute name="buttonGroup">
+-              <string notr="true">loaderBtnGroup</string>
+-             </attribute>
+-            </widget>
+-           </item>
+-           <item>
+-            <spacer name="verticalSpacer_2">
+-             <property name="orientation">
+-              <enum>Qt::Orientation::Vertical</enum>
+-             </property>
+-             <property name="sizeHint" stdset="0">
+-              <size>
+-               <width>20</width>
+-               <height>40</height>
+-              </size>
+-             </property>
+-            </spacer>
+-           </item>
+-           <item>
+-            <widget class="QPushButton" name="loaderRefreshBtn">
+-             <property name="text">
+-              <string>Refresh</string>
+-             </property>
+-            </widget>
+-           </item>
+-          </layout>
+-         </item>
+-        </layout>
+-       </item>
+-       <item row="3" column="0">
+-        <widget class="Line" name="line">
+-         <property name="sizePolicy">
+-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+-           <horstretch>0</horstretch>
+-           <verstretch>0</verstretch>
+-          </sizepolicy>
+-         </property>
+-         <property name="orientation">
+-          <enum>Qt::Orientation::Horizontal</enum>
+-         </property>
+-        </widget>
+-       </item>
+-       <item row="1" column="0">
+-        <layout class="QHBoxLayout" name="minecraftLayout">
+-         <item>
+-          <widget class="VersionSelectWidget" name="versionList" native="true">
+-           <property name="sizePolicy">
+-            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+-             <horstretch>0</horstretch>
+-             <verstretch>0</verstretch>
+-            </sizepolicy>
+-           </property>
+-          </widget>
+-         </item>
+-         <item>
+-          <layout class="QVBoxLayout" name="verticalLayout">
+-           <item>
+-            <widget class="QLabel" name="label">
+-             <property name="text">
+-              <string>Filter</string>
+-             </property>
+-             <property name="alignment">
+-              <set>Qt::AlignmentFlag::AlignCenter</set>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QCheckBox" name="releaseFilter">
+-             <property name="text">
+-              <string>Releases</string>
+-             </property>
+-             <property name="checkable">
+-              <bool>true</bool>
+-             </property>
+-             <property name="checked">
+-              <bool>true</bool>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QCheckBox" name="snapshotFilter">
+-             <property name="text">
+-              <string>Snapshots</string>
+-             </property>
+-             <property name="checkable">
+-              <bool>true</bool>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QCheckBox" name="oldSnapshotFilter">
+-             <property name="text">
+-              <string>Old Snapshots</string>
+-             </property>
+-             <property name="checkable">
+-              <bool>true</bool>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QCheckBox" name="betaFilter">
+-             <property name="text">
+-              <string>Betas</string>
+-             </property>
+-             <property name="checkable">
+-              <bool>true</bool>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QCheckBox" name="alphaFilter">
+-             <property name="text">
+-              <string>Alphas</string>
+-             </property>
+-             <property name="checkable">
+-              <bool>true</bool>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <widget class="QCheckBox" name="experimentsFilter">
+-             <property name="text">
+-              <string>Experiments</string>
+-             </property>
+-             <property name="checkable">
+-              <bool>true</bool>
+-             </property>
+-            </widget>
+-           </item>
+-           <item>
+-            <spacer name="verticalSpacer">
+-             <property name="orientation">
+-              <enum>Qt::Orientation::Vertical</enum>
+-             </property>
+-             <property name="sizeHint" stdset="0">
+-              <size>
+-               <width>20</width>
+-               <height>40</height>
+-              </size>
+-             </property>
+-            </spacer>
+-           </item>
+-           <item>
+-            <widget class="QPushButton" name="refreshBtn">
+-             <property name="text">
+-              <string>Refresh</string>
+-             </property>
+-            </widget>
+-           </item>
+-          </layout>
+-         </item>
+-        </layout>
+-       </item>
+-       <item row="0" column="0">
+-        <widget class="QLineEdit" name="searchEdit">
+-         <property name="placeholderText">
+-          <string>Search and filter...</string>
+-         </property>
+-        </widget>
+-       </item>
+-      </layout>
+-     </widget>
+-    </widget>
+-   </item>
++  <layout class="QVBoxLayout" name="pageLayout">
++   <property name="leftMargin"><number>0</number></property>
++<property name="topMargin"><number>0</number></property>
++<property name="rightMargin"><number>0</number></property>
++<property name="bottomMargin"><number>0</number></property>
++   <property name="spacing"><number>12</number></property>
++   <item><layout class="QVBoxLayout" name="loaderColumn"><property name="spacing"><number>8</number></property><item><widget class="QLabel" name="loaderLabel"><property name="text"><string>Mod loader</string></property></widget></item>
++   <item><widget class="QWidget" name="loaderStrip">
++    <layout class="QHBoxLayout" name="loaders" stretch="1,1,1,1,1,1">
++     <property name="leftMargin"><number>0</number></property>
++<property name="topMargin"><number>0</number></property>
++<property name="rightMargin"><number>0</number></property>
++<property name="bottomMargin"><number>0</number></property>
++     <property name="spacing"><number>7</number></property>
++     <item><widget class="QPushButton" name="noneFilter"><property name="text"><string>None</string></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property><attribute name="buttonGroup"><string notr="true">loaderBtnGroup</string></attribute></widget></item>
++<item><widget class="QPushButton" name="forgeFilter"><property name="text"><string>Forge</string></property><property name="checkable"><bool>true</bool></property><attribute name="buttonGroup"><string notr="true">loaderBtnGroup</string></attribute></widget></item>
++<item><widget class="QPushButton" name="neoForgeFilter"><property name="text"><string>NeoForge</string></property><property name="checkable"><bool>true</bool></property><attribute name="buttonGroup"><string notr="true">loaderBtnGroup</string></attribute></widget></item>
++<item><widget class="QPushButton" name="fabricFilter"><property name="text"><string>Fabric</string></property><property name="checkable"><bool>true</bool></property><attribute name="buttonGroup"><string notr="true">loaderBtnGroup</string></attribute></widget></item>
++<item><widget class="QPushButton" name="quiltFilter"><property name="text"><string>Quilt</string></property><property name="checkable"><bool>true</bool></property><attribute name="buttonGroup"><string notr="true">loaderBtnGroup</string></attribute></widget></item>
++<item><widget class="QPushButton" name="liteLoaderFilter"><property name="text"><string>LiteLoader</string></property><property name="checkable"><bool>true</bool></property><attribute name="buttonGroup"><string notr="true">loaderBtnGroup</string></attribute></widget></item>
++    </layout>
++   </widget></item></layout></item>
++   <item><layout class="QHBoxLayout" name="tables" stretch="5,4">
++    <property name="spacing"><number>12</number></property>
++    <item><widget class="QWidget" name="minecraftPanel">
++     <layout class="QVBoxLayout" name="minecraftLayout" stretch="0,1">
++      <property name="leftMargin"><number>0</number></property>
++<property name="topMargin"><number>0</number></property>
++<property name="rightMargin"><number>0</number></property>
++<property name="bottomMargin"><number>0</number></property>
++      <property name="spacing"><number>10</number></property>
++      <item><layout class="QHBoxLayout" name="tools" stretch="1,0,0">
++       <property name="spacing"><number>8</number></property>
++       <item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>Search versions…</string></property><property name="clearButtonEnabled"><bool>true</bool></property></widget></item>
++       <item><widget class="QToolButton" name="filterButton"><property name="popupMode"><enum>QToolButton::InstantPopup</enum></property><property name="toolButtonStyle"><enum>Qt::ToolButtonTextBesideIcon</enum></property></widget></item>
++       <item><widget class="QPushButton" name="refreshBtn"><property name="text"><string>Refresh</string></property></widget></item>
++      </layout></item>
++      <item><widget class="VersionSelectWidget" name="versionList"></widget></item>
++     </layout>
++    </widget></item>
++    <item><widget class="QWidget" name="loaderPanel">
++     <layout class="QVBoxLayout" name="loaderLayout" stretch="0,1">
++      <property name="leftMargin"><number>0</number></property>
++<property name="topMargin"><number>0</number></property>
++<property name="rightMargin"><number>0</number></property>
++<property name="bottomMargin"><number>0</number></property>
++      <property name="spacing"><number>10</number></property>
++      <item><layout class="QHBoxLayout" name="loaderTools" stretch="1,0">
++       <item><widget class="QLabel" name="loaderTitle"><property name="text"><string>Loader version</string></property></widget></item>
++       <item><widget class="QPushButton" name="loaderRefreshBtn"><property name="text"><string>Refresh</string></property></widget></item>
++      </layout></item>
++      <item><widget class="VersionSelectWidget" name="loaderVersionList"></widget></item>
++     </layout>
++    </widget></item>
++   </layout></item>
+   </layout>
++  <widget class="QWidget" name="filterOptions">
++   <layout class="QVBoxLayout" name="filters">
++    <property name="spacing"><number>10</number></property>
++    <item><widget class="QCheckBox" name="releaseFilter"><property name="text"><string>Releases</string></property><property name="checked"><bool>true</bool></property></widget></item>
++<item><widget class="QCheckBox" name="snapshotFilter"><property name="text"><string>Snapshots</string></property></widget></item>
++<item><widget class="QCheckBox" name="oldSnapshotFilter"><property name="text"><string>Old snapshots</string></property></widget></item>
++<item><widget class="QCheckBox" name="betaFilter"><property name="text"><string>Betas</string></property></widget></item>
++<item><widget class="QCheckBox" name="alphaFilter"><property name="text"><string>Alphas</string></property></widget></item>
++<item><widget class="QCheckBox" name="experimentsFilter"><property name="text"><string>Experiments</string></property></widget></item>
++   </layout>
++  </widget>
+  </widget>
+  <customwidgets>
+   <customwidget>
+@@ -289,19 +78,7 @@
+    <container>1</container>
+   </customwidget>
+  </customwidgets>
+- <tabstops>
+-  <tabstop>tabWidget</tabstop>
+-  <tabstop>releaseFilter</tabstop>
+-  <tabstop>snapshotFilter</tabstop>
+-  <tabstop>oldSnapshotFilter</tabstop>
+-  <tabstop>betaFilter</tabstop>
+-  <tabstop>alphaFilter</tabstop>
+-  <tabstop>experimentsFilter</tabstop>
+-  <tabstop>refreshBtn</tabstop>
+- </tabstops>
+  <resources/>
+  <connections/>
+- <buttongroups>
+-  <buttongroup name="loaderBtnGroup"/>
+- </buttongroups>
+-</ui>
++ <buttongroups><buttongroup name="loaderBtnGroup"/></buttongroups>
++</ui>
+\ No newline at end of file
+diff --git a/launcher/ui/themes/DarkTheme.cpp b/launcher/ui/themes/DarkTheme.cpp
+index 08bbf5e2eadd04a99bc09e686413acf780d45cdc..85c9ae630fbe78d789cfba637f76bd56553124b3 100644
+--- a/launcher/ui/themes/DarkTheme.cpp
++++ b/launcher/ui/themes/DarkTheme.cpp
+@@ -1,4 +1,5 @@
+ #include "DarkTheme.h"
++#include "ui/LimeSheet.h"
+ 
+ #include <QObject>
+ 
+@@ -22,20 +23,20 @@ bool DarkTheme::hasColorScheme()
+ QPalette DarkTheme::colorScheme()
+ {
+     QPalette dark_palette;
+-    dark_palette.setColor(QPalette::Window, QColor(49, 49, 49));
++    dark_palette.setColor(QPalette::Window, QColor(34, 34, 38));
+     dark_palette.setColor(QPalette::WindowText, Qt::white);
+-    dark_palette.setColor(QPalette::Base, QColor(34, 34, 34));
++    dark_palette.setColor(QPalette::Base, QColor(32, 32, 37));
+     dark_palette.setColor(QPalette::AlternateBase, QColor(42, 42, 42));
+-    dark_palette.setColor(QPalette::ToolTipBase, QColor(34, 34, 34));
++    dark_palette.setColor(QPalette::ToolTipBase, QColor(32, 32, 37));
+     dark_palette.setColor(QPalette::ToolTipText, Qt::white);
+     dark_palette.setColor(QPalette::Text, Qt::white);
+     dark_palette.setColor(QPalette::Button, QColor(48, 48, 48));
+     dark_palette.setColor(QPalette::ButtonText, Qt::white);
+     dark_palette.setColor(QPalette::BrightText, Qt::red);
+     dark_palette.setColor(QPalette::Link, QColor(47, 163, 198));
+-    dark_palette.setColor(QPalette::Highlight, QColor(145, 205, 92));
++    dark_palette.setColor(QPalette::Highlight, QColor(139, 231, 82));
+ #if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+-    dark_palette.setColor(QPalette::Accent, QColor(145, 205, 92));
++    dark_palette.setColor(QPalette::Accent, QColor(139, 231, 82));
+ #endif
+     dark_palette.setColor(QPalette::HighlightedText, Qt::black);
+     dark_palette.setColor(QPalette::PlaceholderText, QColor(154, 154, 154));
+@@ -49,7 +50,7 @@ double DarkTheme::fadeAmount()
+ 
+ QColor DarkTheme::fadeColor()
+ {
+-    return QColor(49, 49, 49);
++    return QColor(34, 34, 38);
+ }
+ 
+ Qt::ColorScheme DarkTheme::themeColorScheme()
+@@ -59,10 +60,10 @@ Qt::ColorScheme DarkTheme::themeColorScheme()
+ 
+ bool DarkTheme::hasStyleSheet()
+ {
+-    return false;
++    return true;
+ }
+ 
+ QString DarkTheme::appStyleSheet()
+ {
+-    return QString();
++    return Lime::sheets();
+ }
+diff --git a/launcher/ui/widgets/PageContainer.cpp b/launcher/ui/widgets/PageContainer.cpp
+index 186abea850eb0d9253d687a7b391d7edc41a62de..23d3a3d7b37792eab72bb7f4a92f92f379c24a6f 100644
+--- a/launcher/ui/widgets/PageContainer.cpp
++++ b/launcher/ui/widgets/PageContainer.cpp
+@@ -35,6 +35,7 @@
+  */
+ 
+ #include "PageContainer.h"
++#include "ui/LimeSettings.h"
+ #include "BuildConfig.h"
+ #include "PageContainer_p.h"
+ 
+@@ -64,6 +65,53 @@
+ 
+ #include "ui/themes/ThemeUtils.h"
+ #include "ui/widgets/IconLabel.h"
++#include <QMainWindow>
++#include <QAbstractItemView>
++#include <QPointer>
++using namespace Qt::StringLiterals;
++
++namespace {
++class EmptyListHint final : public QLabel
++{
++public:
++    EmptyListHint(QAbstractItemView* view, const QString& hint)
++        : QLabel(hint,view->viewport()), m_view(view)
++    {
++        setAttribute(Qt::WA_TransparentForMouseEvents);
++        setStyleSheet(u"background:transparent;color:#aaaab5;font-size:15px;"_s);
++        setAlignment(Qt::AlignCenter);
++        view->viewport()->installEventFilter(this);
++        updateHint();
++    }
++protected:
++    bool eventFilter(QObject* object, QEvent* ev) override
++    {
++        if (ev->type()==QEvent::Resize || ev->type()==QEvent::Show)
++            updateHint();
++        return QLabel::eventFilter(object,ev);
++    }
++private:
++    void updateHint()
++    {
++        if (m_model!=m_view->model())
++        {
++            if (m_model) disconnect(m_model,nullptr,this,nullptr);
++            m_model=m_view->model();
++            if (m_model)
++            {
++                connect(m_model,&QAbstractItemModel::modelReset,this,&EmptyListHint::updateHint);
++                connect(m_model,&QAbstractItemModel::rowsInserted,this,&EmptyListHint::updateHint);
++                connect(m_model,&QAbstractItemModel::rowsRemoved,this,&EmptyListHint::updateHint);
++                connect(m_model,&QAbstractItemModel::layoutChanged,this,&EmptyListHint::updateHint);
++            }
++        }
++        setGeometry(m_view->viewport()->rect());
++        setVisible(m_model && !m_model->rowCount(m_view->rootIndex()));
++    }
++    QAbstractItemView* m_view;
++    QPointer<QAbstractItemModel> m_model;
++};
++} // namespace
+ 
+ #include "DesktopServices.h"
+ #include "Application.h"
+@@ -103,7 +151,70 @@ PageContainer::PageContainer(BasePageProvider* provider, const QString& initial,
+     const auto pages = provider->getPages();
+     for (auto* page : pages)
+     {
+-        page->stackIndex = m_pageStack->addWidget(dynamic_cast<QWidget*>(page));
++        auto* widget=dynamic_cast<QWidget*>(page);
++        if (parent && parent->objectName()==u"limeEditor"_s && widget)
++        {
++            if (auto* pane=qobject_cast<QMainWindow*>(widget); pane && pane->centralWidget())
++                pane->centralWidget()->setContentsMargins(0,0,12,0);
++            if (Lime::turkishUi())
++            {
++                const QHash<QString,QString> captions={
++                    {u"Add file"_s,u"Dosya ekle"_s},
++                    {u"Install NeoForge"_s,u"NeoForge kur"_s},
++                    {u"Disable Update Check"_s,u"Güncelleme denetimini kapat"_s},
++                    {u"Enable Update Check"_s,u"Güncelleme denetimini aç"_s}
++                };
++                for(auto* action:widget->findChildren<QAction*>())
++                    if (captions.contains(action->text())) action->setText(captions.value(action->text()));
++            }
++            const QHash<QString,QString> hints={
++                {u"mods"_s,u"Listede mod yok"_s},
++                {u"worlds"_s,u"Henüz dünya yok"_s},
++                {u"servers"_s,u"Henüz sunucu eklenmedi"_s},
++                {u"screenshots"_s,u"Henüz ekran görüntüsü yok"_s},
++                {u"shaderpacks"_s,u"Listede shader paketi yok"_s},
++                {u"texturepacks"_s,u"Listede doku paketi yok"_s},
++                {u"resourcepacks"_s,u"Listede kaynak paketi yok"_s}
++            };
++            if (hints.contains(page->id()))
++            {
++                for (const auto& id:{u"treeView"_s,u"serversView"_s,u"worldTreeView"_s,u"listView"_s})
++                    if (auto* list=widget->findChild<QAbstractItemView*>(id))
++                        new EmptyListHint(list,Lime::turkishUi() ? hints.value(page->id()) : tr("No items to show"));
++            }
++        }
++        if (parent && parent->objectName()==u"limeSettings"_s)
++        {
++            Lime::polishPage(widget);
++            auto* scroll=new QScrollArea;
++            scroll->setWidgetResizable(true);
++            scroll->setFrameShape(QFrame::NoFrame);
++            scroll->setObjectName(u"settingsScroll"_s);
++            // Keep tabs visible while scrolling a tall settings sheet.
++            auto* tabs=widget->findChild<QTabWidget*>(u"tabWidget"_s);
++            if (tabs && (page->id()==u"launcher-settings"_s || page->id()==u"minecraft-settings"_s ||
++                         page->id()==u"java-settings"_s || page->id()==u"apis"_s))
++            {
++                for (int tab=0;tab<tabs->count();++tab)
++                {
++                    auto* sheet=tabs->widget(tab);
++                    if (!sheet->layout()) continue;
++                    auto* content=new QWidget;
++                    content->setLayout(sheet->layout());
++                    auto* inside=new QScrollArea(sheet);
++                    inside->setObjectName(u"settingsScroll"_s);
++                    inside->setWidgetResizable(true);
++                    inside->setFrameShape(QFrame::NoFrame);
++                    inside->setWidget(content);
++                    auto* layout=new QVBoxLayout(sheet);
++                    layout->setContentsMargins(0,0,0,0);
++                    layout->addWidget(inside);
++                }
++            }
++            scroll->setWidget(widget);
++            page->stackIndex=m_pageStack->addWidget(scroll);
++        }
++        else page->stackIndex=m_pageStack->addWidget(widget);
+         page->listIndex = counter;
+         page->setParentContainer(this);
+         counter++;
+@@ -209,6 +320,71 @@ void PageContainer::createUI()
+     m_pageStack->addWidget(new QWidget(this));
+ 
+     m_layout = new QGridLayout;
++    const auto hostId=parentWidget() ? parentWidget()->objectName() : QString();
++    const bool isNew=hostId==u"NewInstanceDialog"_s;
++    const bool isEditor=hostId==u"limeEditor"_s;
++    const bool isBrowser=hostId==u"ModDownloadDialog"_s;
++    if (parentWidget() && (hostId==u"limeSettings"_s || isNew || isEditor || isBrowser))
++    {
++        auto* rail = new QWidget(this);
++        rail->setObjectName(u"settingsRail"_s);
++        rail->setFixedWidth(isEditor ? 217 : 206);
++        auto* nav = new QVBoxLayout(rail);
++        nav->setContentsMargins(13,0,13,12);
++        nav->setSpacing(2);
++        auto* heading=new QHBoxLayout;
++        heading->setContentsMargins(10,0,0,0);
++        heading->setSpacing(10);
++        auto* logo=new QLabel(rail);
++        logo->setPixmap(isEditor ? parentWidget()->windowIcon().pixmap(26,26) :
++            APPLICATION->getThemedIcon(u"logo"_s).pixmap(26,26));
++        heading->addWidget(logo);
++        auto* title=new QLabel(Lime::turkishUi() ? u"Ayarlar"_s : tr("Settings"),rail);
++        title->setObjectName(u"settingsTitle"_s);
++        if (isNew) title->setText(Lime::turkishUi() ? u"Yeni profil"_s : u"New profile"_s);
++        if (isBrowser) title->setText(Lime::turkishUi() ? u"İndir"_s : u"Downloads"_s);
++        if (isEditor)
++        {
++            title->setTextFormat(Qt::PlainText);
++            title->setStyleSheet(u"font-size:16px;font-weight:600;"_s);
++            const auto name=parentWidget()->property("instanceName").toString();
++            title->setToolTip(name);
++            title->setText(title->fontMetrics().elidedText(name, Qt::ElideRight,133));
++        }
++        title->setFixedHeight(70);
++        heading->addWidget(title,1);
++        nav->addLayout(heading);
++        m_pageList->setObjectName(u"settingsList"_s);
++        m_pageList->setFrameShape(QFrame::NoFrame);
++        m_pageList->setItemDelegate(new Lime::Navigation(m_pageList));
++        m_pageList->setMouseTracking(true);
++        m_pageList->setCursor(Qt::PointingHandCursor);
++        nav->addWidget(m_pageList,1);
++        m_header->setObjectName(u"settingsHeading"_s);
++        m_header->setFixedHeight(68);
++        m_iconHeader->hide();
++        m_header_layout->setContentsMargins(13,0,15,0);
++        m_header_layout->setSpacing(2);
++        new Lime::Frame(parentWidget(),m_header_layout,!isEditor,Lime::turkishUi());
++        auto* inset=new QVBoxLayout;
++        inset->setContentsMargins(23,0,18,0);
++        if (isNew)
++        {
++            inset->setSpacing(18);
++            if (auto* fields=parentWidget()->findChild<QWidget*>(u"profileFields"_s))
++                inset->addWidget(fields);
++        }
++        inset->addLayout(m_pageStack,1);
++        m_layout->setContentsMargins(0,0,0,0);
++        m_layout->setSpacing(0);
++        m_layout->addWidget(rail,0,0,3,1);
++        m_layout->addLayout(m_header_layout,0,1);
++        m_layout->addLayout(inset,1,1);
++        m_layout->setRowStretch(1,1);
++        m_layout->setColumnStretch(1,1);
++        setLayout(m_layout);
++        return;
++    }
+     m_layout->addLayout(m_header_layout, 0, 1, 1, 1);
+     m_layout->addWidget(m_pageList, 0, 0, 2, 1);
+     m_layout->addLayout(m_pageStack, 1, 1, 1, 1);
+@@ -233,12 +409,15 @@ void PageContainer::retranslate()
+ 
+ void PageContainer::addButtons(QWidget* buttons)
+ {
+-    m_layout->addWidget(buttons, 2, 0, 1, 2);
++    if (m_pageList->objectName()==u"settingsList"_s)
++        m_layout->addWidget(buttons,2,1);
++    else m_layout->addWidget(buttons, 2, 0, 1, 2);
+ }
+ 
+ void PageContainer::addButtons(QLayout* buttons)
+ {
+-    m_layout->addLayout(buttons, 2, 0, 1, 2);
++    if (m_pageList->objectName()==u"settingsList"_s) m_layout->addLayout(buttons,2,1);
++    else m_layout->addLayout(buttons, 2, 0, 1, 2);
+ }
+ 
+ void PageContainer::focusCurrentPageSearch()
+diff --git a/launcher/ui/widgets/PageContainer_p.h b/launcher/ui/widgets/PageContainer_p.h
+index 68893edf103e76dc34f0e7d6a3e860fbd6f89e09..2029e5563afe1aa64c6cb8c7d8b25892a2d8ce7d 100644
+--- a/launcher/ui/widgets/PageContainer_p.h
++++ b/launcher/ui/widgets/PageContainer_p.h
+@@ -70,6 +70,8 @@ public:
+     {
+         switch (role)
+         {
++            case Qt::UserRole:
++                return m_pages.at(index.row())->id();
+             case Qt::DisplayRole:
+                 return m_pages.at(index.row())->displayName();
+             case Qt::DecorationRole:
+diff --git a/launcher/ui/widgets/VersionListView.cpp b/launcher/ui/widgets/VersionListView.cpp
+index 97c2649a31887c2de26911eeda3167a8b54ddf3a..f91c52190137fc505a3998fe73e1e38da6a801c4 100644
+--- a/launcher/ui/widgets/VersionListView.cpp
++++ b/launcher/ui/widgets/VersionListView.cpp
+@@ -159,41 +159,12 @@ void VersionListView::paintInfoLabel(QPaintEvent* event) const
+     // calculate the rect for the overlay
+     QPainter painter(viewport());
+     painter.setRenderHint(QPainter::Antialiasing, true);
+-    QFont font(u"sans"_s, 20);
+-    font.setBold(true);
+-
+-    QRect bounds = viewport()->geometry();
+-    bounds.moveTop(0);
+-    QRect inner_bounds = bounds;
+-    inner_bounds.adjust(10, 10, -10, -10);
+-
+-    const QColor background =
+-        QApplication::palette().color(QPalette::WindowText);
+-    QColor foreground = QApplication::palette().color(QPalette::Base);
+-    foreground.setAlpha(190);
+-    painter.setFont(font);
+-    const auto font_metrics = painter.fontMetrics();
+-    auto text_rect = font_metrics.boundingRect(
+-        inner_bounds, Qt::AlignHCenter | Qt::TextWordWrap, empty_string);
+-    text_rect.moveCenter(bounds.center());
+-
+-    auto wrap_rect = text_rect;
+-    wrap_rect.adjust(-10, -10, 10, 10);
+-
+-    // check if we are allowed to draw in our area
+-    if (!event->rect().intersects(wrap_rect))
+-    {
+-        return;
+-    }
+-
+-    painter.setBrush(QBrush(background));
+-    painter.setPen(foreground);
+-    painter.drawRoundedRect(wrap_rect, 5.0, 5.0);
+-
+-    painter.setPen(foreground);
+-    painter.setFont(font);
+-    painter.drawText(text_rect, Qt::AlignHCenter | Qt::TextWordWrap,
+-                     empty_string);
++    Q_UNUSED(event);
++    QFont hint=font();
++    hint.setPixelSize(14);
++    painter.setFont(hint);
++    painter.setPen(palette().color(QPalette::PlaceholderText));
++    painter.drawText(viewport()->rect().adjusted(16,8,-16,-8),Qt::AlignCenter | Qt::TextWordWrap,empty_string);
+ }
+ 
+ #include "moc_VersionListView.cpp"

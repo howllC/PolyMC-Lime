@@ -1,0 +1,19 @@
+PolyMC Lime • Windows x64
+https://github.com/howllC/PolyMC-Lime
+
+Bu bağımsız arayüz sürümü PolyMC üzerine kuruldu. PolyMC'nin resmî dağıtımı değildir.
+ZIP dosyasının tamamını yazılabilir bir klasöre çıkar ve polymc.exe'yi aç.
+Klasör hesaplarını, ayarlarını ve dünyalarını içerebilir. Paylaşmak için GitHub'daki temiz paketi kullan.
+
+Yeşil artı ile kurulum oluştur. Gerekli Java, uyumlu sürüm bulunamazsa oyun başlatılırken indirilir.
+Özel Java yolu tanımlı profiller kendi ayarını kullanır. İlk indirmede internet gerekir.
+Profiller menüsünden ya da Ctrl+Shift+A ile çevrimdışı hesap girişini aç.
+Adını yazıp Enter ile ekle ve seç. Esc ile vazgeç.
+
+Soru işareti menüsünden Lime güncellemelerini denetleyebilir veya günlük kontrolü kapatabilirsin.
+Güncellemeden önce oyunu kapat. Onayından sonra uygulama kapanır, paket doğrulanır ve yeni sürüm açılır.
+Eski program dosyaları .lime-backup- ile başlayan bir klasörde kalır. Gerekirse PolyMC kapalıyken
+bu dosyaları uygulama klasörüne geri kopyala. Kişisel dosyaların bu yedeğe dahil değildir.
+
+GPL-3.0-only • Lisanslar LICENSE, COPYING.md ve licenses altında.
+İlgili kaynak kod her sürümün GitHub Releases sayfasındaki PolyMC-Lime-Source.zip dosyasındadır.
