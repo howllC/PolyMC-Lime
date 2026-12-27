@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="54" viewBox="0 0 322 54">
+ <rect x="1" y="1" width="320" height="52" rx="13" fill="#99ef5d" stroke="#79c748"/>
+ <path d="M31 15v16m-7-7 7 7 7-7M20 33v5h22v-5" fill="none" stroke="#13261a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+ <text font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="bold" x="178" y="33" text-anchor="middle" fill="#13261a">Download for Windows x64</text>
+</svg>
